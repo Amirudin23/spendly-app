@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "782649692765",
+    "project_id": "spendly-financial-app",
+    "storage_bucket": "spendly-financial-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782649692765:android:e815104c9a432acb1373b4",
+        "android_client_info": {
+          "package_name": "com.example.finance_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "782649692765-ug78m6qp0vtvv1mcrhml9laseghce583.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0cg6SisR3cst9hjMBm7v43OPXRZSoPgY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "782649692765-ug78m6qp0vtvv1mcrhml9laseghce583.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782649692765:android:f7077dfebfb19c5a1373b4",
+        "android_client_info": {
+          "package_name": "com.spendly.financial.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "782649692765-nffmo81mmjkh0mgmqp0fg6f25htbvop4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.spendly.financial.app",
+            "certificate_hash": "2d0c239565ac5cc89ad01e06a6c09ffa6a9b564f"
+          }
+        },
+        {
+          "client_id": "782649692765-ug78m6qp0vtvv1mcrhml9laseghce583.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0cg6SisR3cst9hjMBm7v43OPXRZSoPgY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "782649692765-ug78m6qp0vtvv1mcrhml9laseghce583.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
