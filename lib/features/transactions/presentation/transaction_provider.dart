@@ -1,0 +1,160 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show ChangeNotifier;
+
+import '../../../core/utils/date_utils.dart';
+import '../data/daily_transaction_group.dart';
+import '../data/transaction_model.dart';
+import '../data/transaction_grouping.dart';
+import '../data/transaction_repository.dart';
+
+class TransactionProvider extends ChangeNotifier {
+  TransactionProvider({required this.uid, TransactionRepository? repository})
+    : _repository = repository ?? TransactionRepository() {
+    unawaited(_listenToMonth());
+  }
+
+  final String uid;
+  final TransactionRepository _repository;
+  StreamSubscription<List<Transaction>>? _subscription;
+  List<Transaction> _transactions = const [];
+  List<DailyTransactionGroup> _dailyGroups = const [];
+  DateTime _selectedMonth = startOfMonth(DateTime.now());
+  bool _isLoading = false;
+  bool _isMutating = false;
+  bool _isDisposed = false;
+  int _subscriptionVersion = 0;
+  String? _errorMessage;
+
+  List<Transaction> get transactions => List.unmodifiable(_transactions);
+  List<DailyTransactionGroup> get dailyGroups =>
+      List.unmodifiable(_dailyGroups);
+  DateTime get selectedMonth => _selectedMonth;
+  bool get isLoading => _isLoading;
+  bool get isMutating => _isMutating;
+  String? get errorMessage => _errorMessage;
+
+  void changeMonth(DateTime month) {
+    final normalizedMonth = startOfMonth(month);
+    if (normalizedMonth.year == _selectedMonth.year &&
+        normalizedMonth.month == _selectedMonth.month) {
+      return;
+    }
+
+    _selectedMonth = normalizedMonth;
+    _transactions = const [];
+    _dailyGroups = const [];
+    unawaited(_listenToMonth());
+  }
+
+  void reload() {
+    _transactions = const [];
+    _dailyGroups = const [];
+    unawaited(_listenToMonth());
+  }
+
+  Future<String?> addTransaction(Transaction transaction) async {
+    if (_isMutating) return null;
+
+    _isMutating = true;
+    _errorMessage = null;
+    _notifyListeners();
+
+    try {
+      return await _repository.add(transaction);
+    } catch (_) {
+      _errorMessage = 'Transaksi tidak dapat disimpan. Silakan coba lagi.';
+      return null;
+    } finally {
+      _isMutating = false;
+      _notifyListeners();
+    }
+  }
+
+  Future<bool> updateTransaction(Transaction transaction) async {
+    if (_isMutating) return false;
+
+    _isMutating = true;
+    _errorMessage = null;
+    _notifyListeners();
+
+    try {
+      await _repository.update(transaction);
+      return true;
+    } catch (_) {
+      _errorMessage = 'Transaksi tidak dapat diperbarui. Silakan coba lagi.';
+      return false;
+    } finally {
+      _isMutating = false;
+      _notifyListeners();
+    }
+  }
+
+  Future<bool> deleteTransaction(String id) async {
+    if (_isMutating) return false;
+
+    _isMutating = true;
+    _errorMessage = null;
+    _notifyListeners();
+
+    try {
+      await _repository.delete(id);
+      return true;
+    } catch (_) {
+      _errorMessage = 'Transaksi tidak dapat dihapus. Silakan coba lagi.';
+      return false;
+    } finally {
+      _isMutating = false;
+      _notifyListeners();
+    }
+  }
+
+  Future<void> _listenToMonth() async {
+    final version = ++_subscriptionVersion;
+    _isLoading = true;
+    _errorMessage = null;
+    _notifyListeners();
+
+    try {
+      await _subscription?.cancel();
+      if (_isDisposed || version != _subscriptionVersion) return;
+
+      _subscription = _repository
+          .watchTransactionsForMonth(_selectedMonth)
+          .listen(
+            (transactions) {
+              if (_isDisposed || version != _subscriptionVersion) return;
+              _transactions = List.unmodifiable(transactions);
+              _dailyGroups = groupTransactionsByDay(transactions);
+              _isLoading = false;
+              _errorMessage = null;
+              _notifyListeners();
+            },
+            onError: (Object error) {
+              if (_isDisposed || version != _subscriptionVersion) return;
+              _isLoading = false;
+              _errorMessage =
+                  'Transaksi tidak dapat dimuat. Silakan coba lagi.';
+              _notifyListeners();
+            },
+          );
+    } catch (_) {
+      if (_isDisposed || version != _subscriptionVersion) return;
+      _isLoading = false;
+      _errorMessage = 'Transaksi tidak dapat dimuat. Silakan coba lagi.';
+      _notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    final subscription = _subscription;
+    if (subscription != null) unawaited(subscription.cancel());
+    super.dispose();
+  }
+
+  void _notifyListeners() {
+    if (!_isDisposed) notifyListeners();
+  }
+}

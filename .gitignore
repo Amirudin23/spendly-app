@@ -51,6 +51,8 @@ pubspec.lock
 Spec.md
 Task.md
 Agents.md
+Design.md
+Task-UI.md
 
 *.keystore
 *.jks
