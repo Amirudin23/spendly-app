@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../dashboard/presentation/dashboard_screen.dart';
+import '../../settings/presentation/settings_screen.dart';
 import '../../transactions/presentation/transaction_list_screen.dart';
 
 class MainShell extends StatefulWidget {
@@ -10,10 +12,10 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
-  static const _pages = [
-    _TabPlaceholder(title: 'Dashboard'),
-    TransactionListScreen(),
-    _TabPlaceholder(title: 'Pengaturan'),
+  late final _pages = [
+    const DashboardScreen(),
+    const TransactionListScreen(),
+    const SettingsScreen(),
   ];
 
   int _selectedIndex = 0;
@@ -46,16 +48,5 @@ class _MainShellState extends State<MainShell> {
         ],
       ),
     );
-  }
-}
-
-class _TabPlaceholder extends StatelessWidget {
-  const _TabPlaceholder({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(child: Text(title));
   }
 }

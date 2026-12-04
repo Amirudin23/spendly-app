@@ -1,0 +1,167 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../../core/widgets/confirm_dialog.dart';
+import '../../../core/widgets/user_avatar.dart';
+import '../../categories/presentation/category_master_screen.dart';
+import '../../categories/presentation/category_provider.dart';
+import '../../auth/presentation/auth_provider.dart';
+import 'profile_provider.dart';
+import 'profile_screen.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final provider = context.watch<ProfileProvider>();
+    final authProvider = context.watch<AuthProvider>();
+    final profile = provider.profile;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Pengaturan')),
+      body: ListView(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: Row(
+              children: [
+                UserAvatar(
+                  displayName: profile.displayName,
+                  photoBase64: profile.photoBase64,
+                  photoUrl: profile.photoUrl,
+                  radius: 32,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        profile.displayName.trim().isEmpty
+                            ? 'Pengguna'
+                            : profile.displayName,
+                        style: theme.textTheme.titleMedium,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (profile.email.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          profile.email,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (provider.isLoading) const LinearProgressIndicator(),
+          if (provider.errorMessage case final error?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+              child: Text(
+                error,
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
+            ),
+          const Divider(height: 1),
+          _SettingsMenuItem(
+            icon: Icons.person_outline,
+            title: 'Profil',
+            onTap: () => _openProfile(context, provider),
+          ),
+          _SettingsMenuItem(
+            icon: Icons.category_outlined,
+            title: 'Master Kategori',
+            onTap: () => _openCategoryMaster(
+              context,
+              context.read<CategoryProvider>(),
+            ),
+          ),
+          _SettingsMenuItem(
+            icon: Icons.logout,
+            title: 'Keluar',
+            onTap: () => _confirmSignOut(context),
+          ),
+          if (authProvider.errorMessage case final error?)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                error,
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _openProfile(
+    BuildContext context,
+    ProfileProvider provider,
+  ) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ChangeNotifierProvider<ProfileProvider>.value(
+          value: provider,
+          child: const ProfileScreen(),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openCategoryMaster(
+    BuildContext context,
+    CategoryProvider provider,
+  ) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ChangeNotifierProvider<CategoryProvider>.value(
+          value: provider,
+          child: const CategoryMasterScreen(),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => const ConfirmDialog(
+        title: 'Keluar dari akun?',
+        message: 'Anda perlu masuk kembali untuk menggunakan aplikasi.',
+        confirmLabel: 'Keluar',
+      ),
+    );
+    if (!context.mounted || confirmed != true) return;
+    await context.read<AuthProvider>().signOut();
+  }
+}
+
+class _SettingsMenuItem extends StatelessWidget {
+  const _SettingsMenuItem({
+    required this.icon,
+    required this.title,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    );
+  }
+}

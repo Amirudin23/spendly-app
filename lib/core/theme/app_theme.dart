@@ -35,16 +35,23 @@ class AppTheme {
   static ThemeData get dark => _build(Brightness.dark);
 
   static ThemeData _build(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
     final colorScheme = ColorScheme.fromSeed(
       seedColor: _primary,
       brightness: brightness,
-    ).copyWith(primary: _primary, secondary: _secondary);
+    ).copyWith(
+      primary: isDark ? const Color(0xFF9EC5FF) : _primary,
+      secondary: isDark ? const Color(0xFFFFB55F) : _secondary,
+    );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      extensions: const [
-        FinanceColors(income: Color(0xFF2E7D32), expense: Color(0xFFC62828)),
+      extensions: [
+        FinanceColors(
+          income: isDark ? Color(0xFF81C784) : Color(0xFF2E7D32),
+          expense: isDark ? Color(0xFFEF9A9A) : Color(0xFFC62828),
+        ),
       ],
     );
   }

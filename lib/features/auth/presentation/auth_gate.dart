@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/loading_indicator.dart';
 import '../../categories/presentation/category_provider.dart';
+import '../../dashboard/presentation/dashboard_provider.dart';
+import '../../settings/presentation/profile_provider.dart';
 import '../../transactions/presentation/transaction_provider.dart';
 import 'auth_provider.dart';
 import 'login_screen.dart';
@@ -49,6 +51,7 @@ class _AuthGateState extends State<AuthGate> {
         final user = snapshot.data;
         if (user == null) return const LoginScreen();
 
+        // Recreate every user-scoped provider when authentication switches UID.
         return MultiProvider(
           key: ValueKey(user.uid),
           providers: [
@@ -57,6 +60,13 @@ class _AuthGateState extends State<AuthGate> {
             ),
             ChangeNotifierProvider(
               create: (_) => TransactionProvider(uid: user.uid),
+            ),
+            ChangeNotifierProvider(
+              create: (context) =>
+                  DashboardProvider(context.read<TransactionProvider>()),
+            ),
+            ChangeNotifierProvider(
+              create: (_) => ProfileProvider(user: user),
             ),
           ],
           child: const MainShell(),
