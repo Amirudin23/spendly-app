@@ -24,6 +24,7 @@ class TransactionProvider extends ChangeNotifier {
   bool _isMutating = false;
   bool _isDisposed = false;
   int _subscriptionVersion = 0;
+  int _partialImportCount = 0;
   String? _errorMessage;
 
   List<Transaction> get transactions => List.unmodifiable(_transactions);
@@ -32,6 +33,7 @@ class TransactionProvider extends ChangeNotifier {
   DateTime get selectedMonth => _selectedMonth;
   bool get isLoading => _isLoading;
   bool get isMutating => _isMutating;
+  int get partialImportCount => _partialImportCount;
   String? get errorMessage => _errorMessage;
 
   void changeMonth(DateTime month) {
@@ -84,6 +86,31 @@ class TransactionProvider extends ChangeNotifier {
     } catch (_) {
       _errorMessage = 'Transaksi tidak dapat diperbarui. Silakan coba lagi.';
       return false;
+    } finally {
+      _isMutating = false;
+      _notifyListeners();
+    }
+  }
+
+  Future<int?> importTransactions(List<Transaction> transactions) async {
+    if (_isMutating || transactions.isEmpty) return null;
+
+    _isMutating = true;
+    _errorMessage = null;
+    _partialImportCount = 0;
+    _notifyListeners();
+
+    try {
+      return await _repository.importTransactions(transactions);
+    } on TransactionImportException catch (error) {
+      _partialImportCount = error.importedCount;
+      _errorMessage = error.importedCount == 0
+          ? 'Transaksi tidak dapat diimpor. Periksa file dan koneksi lalu coba lagi.'
+          : '${error.importedCount} transaksi sudah diimpor. Impor sisanya kembali.';
+      return null;
+    } catch (_) {
+      _errorMessage = 'Transaksi tidak dapat diimpor. Periksa file dan koneksi lalu coba lagi.';
+      return null;
     } finally {
       _isMutating = false;
       _notifyListeners();

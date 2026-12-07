@@ -5,6 +5,12 @@ import '../../../core/constants/firestore_paths.dart';
 import '../../../core/utils/date_utils.dart';
 import 'transaction_model.dart';
 
+class TransactionImportException implements Exception {
+  const TransactionImportException(this.importedCount);
+
+  final int importedCount;
+}
+
 class TransactionRepository {
   TransactionRepository({
     FirebaseAuth? firebaseAuth,
@@ -38,6 +44,36 @@ class TransactionRepository {
 
     final document = await _transactionsCollection().add(data);
     return document.id;
+  }
+
+  Future<int> importTransactions(List<Transaction> transactions) async {
+    if (transactions.isEmpty) return 0;
+
+    final collection = _transactionsCollection();
+    var importedCount = 0;
+    for (var offset = 0; offset < transactions.length; offset += 450) {
+      final batch = _firestore.batch();
+      final chunk = transactions.skip(offset).take(450);
+      for (final transaction in chunk) {
+        final data = transaction.toFirestore()
+          ..putIfAbsent(
+            FirestoreFields.createdAt,
+            firestore.FieldValue.serverTimestamp,
+          )
+          ..putIfAbsent(
+            FirestoreFields.updatedAt,
+            firestore.FieldValue.serverTimestamp,
+          );
+        batch.set(collection.doc(), data);
+      }
+      try {
+        await batch.commit();
+      } catch (_) {
+        throw TransactionImportException(importedCount);
+      }
+      importedCount += chunk.length;
+    }
+    return importedCount;
   }
 
   Future<void> update(Transaction transaction) async {

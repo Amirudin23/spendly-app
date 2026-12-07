@@ -57,7 +57,11 @@ class CategoryProvider extends ChangeNotifier {
     }
 
     final category = Category(
-      id: 'custom_${DateTime.now().microsecondsSinceEpoch}',
+      id: createCustomCategoryId(
+        name: name,
+        type: type,
+        existingCategories: _categories,
+      ),
       name: name.trim(),
       type: type,
       isDefault: false,

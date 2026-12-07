@@ -1,0 +1,5 @@
+date,description,type,amount,categoryId,categoryName,createdAt,updatedAt
+2026-12-01T00:00:00+07:00,"Belanja bulanan, sayur dan bahan dapur",expense,185000,default_expense_food_drink,Makanan & Minuman,2026-12-07T09:00:00+07:00,2026-12-07T09:00:00+07:00
+2026-12-02T00:00:00+07:00,Gaji bulanan,income,7500000,default_income_salary,Gaji,2026-12-07T09:05:00+07:00,2026-12-07T09:05:00+07:00
+2026-12-03T00:00:00+07:00,Perjalanan ke kantor,expense,45000,default_expense_transport,Transportasi,2026-12-07T09:10:00+07:00,2026-12-07T09:10:00+07:00
+2026-12-04T00:00:00+07:00,Bonus proyek,income,500000,default_income_bonus,Bonus,2026-12-07T09:15:00+07:00,2026-12-07T09:15:00+07:00

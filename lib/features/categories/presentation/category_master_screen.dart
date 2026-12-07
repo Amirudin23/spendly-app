@@ -140,9 +140,19 @@ class _CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDefault = category.isDefault;
+    final theme = Theme.of(context);
     return ListTile(
       leading: Icon(isDefault ? Icons.lock_outline : Icons.label_outline),
       title: Text(category.name),
+      subtitle: Text.rich(
+        TextSpan(
+          text: category.id,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+            fontFamily: 'monospace',
+          ),
+        ),
+      ),
       trailing: isDefault
           ? const Chip(label: Text('Bawaan'))
           : IconButton(

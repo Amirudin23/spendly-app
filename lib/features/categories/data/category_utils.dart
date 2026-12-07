@@ -37,3 +37,30 @@ String? validateCategoryName({
 
   return null;
 }
+
+String createCustomCategoryId({
+  required String name,
+  required String type,
+  required Iterable<Category> existingCategories,
+}) {
+  final slug = name
+      .trim()
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
+      .replaceAll(RegExp(r'^_|_$'), '');
+  final baseId = 'customcat_${slug.isEmpty ? 'kategori' : slug}';
+  final existingIds = existingCategories.map((category) => category.id).toSet();
+  if (!existingIds.contains(baseId)) return baseId;
+
+  final typedId = '${baseId}_$type';
+  if (!existingIds.contains(typedId)) return typedId;
+
+  var suffix = 2;
+  while (existingIds.contains('${typedId}_$suffix')) {
+    suffix++;
+  }
+  return '${typedId}_$suffix';
+}
+
+bool isCustomCategoryId(String id) =>
+    id.startsWith('custom_') || id.startsWith('customcat_');

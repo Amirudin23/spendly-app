@@ -20,7 +20,7 @@ class CategoryRepository {
   }
 
   Future<void> addCategory(Category category) async {
-    if (category.isDefault || !category.id.startsWith('custom_')) {
+    if (category.isDefault || !isCustomCategoryId(category.id)) {
       throw ArgumentError('Hanya kategori custom yang dapat disimpan.');
     }
 
@@ -29,7 +29,7 @@ class CategoryRepository {
   }
 
   Future<void> deleteCategory(String id) async {
-    if (!id.startsWith('custom_')) {
+    if (!isCustomCategoryId(id)) {
       throw ArgumentError('Kategori bawaan tidak dapat dihapus.');
     }
 

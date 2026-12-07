@@ -9,6 +9,8 @@ import '../../../core/theme/theme_provider.dart';
 import '../../categories/presentation/category_master_screen.dart';
 import '../../categories/presentation/category_provider.dart';
 import '../../auth/presentation/auth_provider.dart';
+import '../../transactions/presentation/import_transactions_screen.dart';
+import '../../transactions/presentation/transaction_provider.dart';
 import 'profile_provider.dart';
 import 'profile_screen.dart';
 
@@ -114,6 +116,14 @@ class SettingsScreen extends StatelessWidget {
                 _openCategoryMaster(context, context.read<CategoryProvider>()),
           ),
           _SettingsMenuItem(
+            icon: Icons.file_upload_outlined,
+            title: 'Impor Transaksi',
+            onTap: () => _openTransactionImport(
+              context,
+              context.read<TransactionProvider>(),
+            ),
+          ),
+          _SettingsMenuItem(
             icon: Icons.logout,
             title: 'Keluar',
             onTap: () => _confirmSignOut(context),
@@ -154,6 +164,20 @@ class SettingsScreen extends StatelessWidget {
         builder: (_) => ChangeNotifierProvider<CategoryProvider>.value(
           value: provider,
           child: const CategoryMasterScreen(),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openTransactionImport(
+    BuildContext context,
+    TransactionProvider provider,
+  ) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ChangeNotifierProvider<TransactionProvider>.value(
+          value: provider,
+          child: const ImportTransactionsScreen(),
         ),
       ),
     );
