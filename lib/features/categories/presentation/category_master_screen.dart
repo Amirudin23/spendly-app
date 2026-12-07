@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
@@ -62,7 +63,7 @@ class _CategoryMasterScreenState extends State<CategoryMasterScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: SegmentedButton<String>(
                 segments: const [
                   ButtonSegment<String>(
@@ -87,7 +88,7 @@ class _CategoryMasterScreenState extends State<CategoryMasterScreen> {
             if (provider.errorMessage case final error?
                 when provider.categories.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Text(
                   error,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -195,7 +196,7 @@ class _AddCategoryDialogState extends State<_AddCategoryDialog> {
                   ? 'Nama kategori tidak boleh kosong.'
                   : null,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             SegmentedButton<String>(
               segments: const [
                 ButtonSegment<String>(
@@ -220,7 +221,7 @@ class _AddCategoryDialogState extends State<_AddCategoryDialog> {
                     },
             ),
             if (_errorMessage case final error?) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               Text(
                 error,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),

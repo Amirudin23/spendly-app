@@ -29,9 +29,23 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: assets/spendly.png
+  image_path: assets/images/spendly-icon.png
+  adaptive_icon_background: "#00357A"
+  adaptive_icon_foreground: "assets/images/spendly-icon.png"
 
 flutter:
   uses-material-design: true
   assets:
-    - assets/spendly.png
+    - assets/images/spendly.png
+    - assets/images/spendly-icon.png
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700

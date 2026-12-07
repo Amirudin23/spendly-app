@@ -9,6 +9,7 @@ class AmountText extends StatelessWidget {
     required this.isIncome,
     this.prefix = '',
     this.style,
+    this.color,
     super.key,
   });
 
@@ -16,18 +17,21 @@ class AmountText extends StatelessWidget {
   final bool isIncome;
   final String prefix;
   final TextStyle? style;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final financeColors = theme.extension<FinanceColors>();
-    final color = isIncome
-        ? financeColors?.income ?? theme.colorScheme.primary
-        : financeColors?.expense ?? theme.colorScheme.error;
+    final financeColors = theme.extension<AppColors>();
+    final amountColor =
+        color ??
+        (isIncome
+            ? financeColors?.income ?? theme.colorScheme.primary
+            : financeColors?.expense ?? theme.colorScheme.error);
 
     return Text(
       '$prefix${formatRupiah(amount)}',
-      style: (style ?? theme.textTheme.bodyLarge)?.copyWith(color: color),
+      style: (style ?? theme.textTheme.bodyLarge)?.copyWith(color: amountColor),
     );
   }
 }

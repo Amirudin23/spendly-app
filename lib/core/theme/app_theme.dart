@@ -1,25 +1,47 @@
 import 'package:material_ui/material_ui.dart';
 
-class FinanceColors extends ThemeExtension<FinanceColors> {
-  const FinanceColors({required this.income, required this.expense});
+import 'app_spacing.dart';
+
+class AppColors extends ThemeExtension<AppColors> {
+  const AppColors({
+    required this.income,
+    required this.expense,
+    required this.incomeContainer,
+    required this.expenseContainer,
+  });
 
   final Color income;
   final Color expense;
+  final Color incomeContainer;
+  final Color expenseContainer;
 
   @override
-  FinanceColors copyWith({Color? income, Color? expense}) {
-    return FinanceColors(
+  AppColors copyWith({
+    Color? income,
+    Color? expense,
+    Color? incomeContainer,
+    Color? expenseContainer,
+  }) {
+    return AppColors(
       income: income ?? this.income,
       expense: expense ?? this.expense,
+      incomeContainer: incomeContainer ?? this.incomeContainer,
+      expenseContainer: expenseContainer ?? this.expenseContainer,
     );
   }
 
   @override
-  FinanceColors lerp(covariant FinanceColors? other, double t) {
+  AppColors lerp(covariant AppColors? other, double t) {
     if (other == null) return this;
-    return FinanceColors(
+    return AppColors(
       income: Color.lerp(income, other.income, t)!,
       expense: Color.lerp(expense, other.expense, t)!,
+      incomeContainer: Color.lerp(incomeContainer, other.incomeContainer, t)!,
+      expenseContainer: Color.lerp(
+        expenseContainer,
+        other.expenseContainer,
+        t,
+      )!,
     );
   }
 }
@@ -36,23 +58,148 @@ class AppTheme {
 
   static ThemeData _build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: _primary,
-      brightness: brightness,
-    ).copyWith(
-      primary: isDark ? const Color(0xFF9EC5FF) : _primary,
-      secondary: isDark ? const Color(0xFFFFB55F) : _secondary,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: _primary,
+          brightness: brightness,
+        ).copyWith(
+          primary: isDark ? const Color(0xFFA9C7FF) : _primary,
+          onPrimary: isDark ? const Color(0xFF00285C) : const Color(0xFFFFFFFF),
+          secondary: _secondary,
+          onSecondary: const Color(0xFF1A1100),
+          surface: isDark ? const Color(0xFF182131) : const Color(0xFFFFFFFF),
+          outline: isDark ? const Color(0xFF2C3A52) : const Color(0xFFD5DCE8),
+        );
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Poppins',
       colorScheme: colorScheme,
+      scaffoldBackgroundColor: isDark
+          ? const Color(0xFF0F1623)
+          : const Color(0xFFF7F9FC),
+      textTheme: _textTheme(isDark),
+      appBarTheme: const AppBarTheme(elevation: 0, scrolledUnderElevation: 0),
+      navigationBarTheme: const NavigationBarThemeData(
+        elevation: 0,
+        height: 72,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.inputRadius),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.inputRadius),
+          borderSide: BorderSide(color: colorScheme.outline),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        shape: AppSpacing.cardShape.copyWith(
+          side: BorderSide(color: colorScheme.outline),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.dialogRadius),
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppSpacing.bottomSheetRadius),
+          ),
+        ),
+        showDragHandle: true,
+      ),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: _secondary,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(
+            Size.fromHeight(AppSpacing.touchTarget),
+          ),
+          side: WidgetStatePropertyAll(BorderSide(color: colorScheme.outline)),
+        ),
+      ),
+      listTileTheme: const ListTileThemeData(minTileHeight: 64),
       extensions: [
-        FinanceColors(
-          income: isDark ? Color(0xFF81C784) : Color(0xFF2E7D32),
-          expense: isDark ? Color(0xFFEF9A9A) : Color(0xFFC62828),
+        AppColors(
+          income: isDark ? const Color(0xFF5AD19A) : const Color(0xFF1B7F4F),
+          expense: isDark ? const Color(0xFFFF8A80) : const Color(0xFFC62828),
+          incomeContainer:
+              (isDark ? const Color(0xFF5AD19A) : const Color(0xFF1B7F4F))
+                  .withValues(alpha: 0.12),
+          expenseContainer:
+              (isDark ? const Color(0xFFFF8A80) : const Color(0xFFC62828))
+                  .withValues(alpha: 0.12),
         ),
       ],
+    );
+  }
+
+  static TextTheme _textTheme(bool isDark) {
+    final base = ThemeData(
+      brightness: isDark ? Brightness.dark : Brightness.light,
+      fontFamily: 'Poppins',
+    ).textTheme;
+    return base.copyWith(
+      headlineMedium: base.headlineMedium?.copyWith(
+        fontSize: 28,
+        fontWeight: FontWeight.w600,
+        height: 1.35,
+      ),
+      titleLarge: base.titleLarge?.copyWith(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        height: 1.35,
+      ),
+      titleMedium: base.titleMedium?.copyWith(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        height: 1.35,
+      ),
+      bodyMedium: base.bodyMedium?.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        height: 1.35,
+      ),
+      bodySmall: base.bodySmall?.copyWith(
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        height: 1.35,
+      ),
+      labelLarge: base.labelLarge?.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        height: 1.35,
+      ),
+      labelMedium: base.labelMedium?.copyWith(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        height: 1.35,
+      ),
     );
   }
 }

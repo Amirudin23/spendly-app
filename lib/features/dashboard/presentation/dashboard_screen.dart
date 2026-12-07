@@ -1,30 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/currency_formatter.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/amount_text.dart';
+import '../../../core/widgets/category_avatar.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/loading_indicator.dart';
 import '../../../core/widgets/month_selector.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/summary_card.dart';
+import '../../../core/widgets/user_avatar.dart';
 import '../data/dashboard_aggregation.dart';
 import '../data/dashboard_summary.dart';
+import '../../settings/presentation/profile_provider.dart';
 import 'dashboard_provider.dart';
 
-class DashboardScreen extends StatefulWidget {
+class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
-
-  @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
-}
-
-class _DashboardScreenState extends State<DashboardScreen> {
-  String _selectedType = dashboardExpenseType;
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<DashboardProvider>();
+    final profile = context.watch<ProfileProvider>().profile;
     final Widget content;
 
     if (provider.isLoading) {
@@ -39,19 +37,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
         message: 'Belum ada transaksi pada bulan ini.',
       );
     } else {
-      content = _DashboardContent(
-        summary: provider.summary,
-        selectedType: _selectedType,
-        onTypeChanged: (type) => setState(() => _selectedType = type),
-      );
+      content = _DashboardContent(summary: provider.summary);
     }
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
+            _DashboardHeader(
+              displayName: profile.displayName,
+              photoUrl: profile.photoUrl,
+              photoBase64: profile.photoBase64,
+            ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               child: MonthSelector(
                 month: provider.selectedMonth,
                 onMonthChanged: provider.changeMonth,
@@ -65,60 +64,91 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 }
 
-class _DashboardContent extends StatelessWidget {
-  const _DashboardContent({
-    required this.summary,
-    required this.selectedType,
-    required this.onTypeChanged,
+class _DashboardHeader extends StatelessWidget {
+  const _DashboardHeader({
+    required this.displayName,
+    required this.photoUrl,
+    required this.photoBase64,
   });
 
-  final DashboardSummary summary;
-  final String selectedType;
-  final ValueChanged<String> onTypeChanged;
+  final String displayName;
+  final String? photoUrl;
+  final String? photoBase64;
 
   @override
   Widget build(BuildContext context) {
-    final categoryTotals = summary.totalsForType(selectedType);
+    final theme = Theme.of(context);
+    final trimmedName = displayName.trim();
+    final firstName = trimmedName.isEmpty
+        ? ''
+        : trimmedName.split(RegExp(r'\s+')).first;
 
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.screenHorizontal,
+        AppSpacing.md,
+        AppSpacing.screenHorizontal,
+        AppSpacing.xs,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  firstName.isEmpty ? 'Halo!' : 'Halo, $firstName',
+                  style: theme.textTheme.titleLarge,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  'Ringkasan keuanganmu',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          UserAvatar(
+            displayName: displayName,
+            photoBase64: photoBase64,
+            photoUrl: photoUrl,
+            radius: 22,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DashboardContent extends StatelessWidget {
+  const _DashboardContent({required this.summary});
+
+  final DashboardSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.screenHorizontal,
+        AppSpacing.sm,
+        AppSpacing.screenHorizontal,
+        AppSpacing.xl,
+      ),
       children: [
         _SummaryCards(summary: summary),
-        const SizedBox(height: 24),
-        Text('Rincian per kategori', style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 12),
-        SegmentedButton<String>(
-          segments: const [
-            ButtonSegment<String>(
-              value: dashboardExpenseType,
-              label: Text('Pengeluaran'),
-              icon: Icon(Icons.arrow_upward),
-            ),
-            ButtonSegment<String>(
-              value: dashboardIncomeType,
-              label: Text('Pemasukan'),
-              icon: Icon(Icons.arrow_downward),
-            ),
-          ],
-          selected: {selectedType},
-          onSelectionChanged: (selection) {
-            if (selection.isNotEmpty) onTypeChanged(selection.first);
-          },
-        ),
-        const SizedBox(height: 8),
-        if (categoryTotals.isEmpty)
-          EmptyState(
-            message: selectedType == dashboardExpenseType
-                ? 'Belum ada pengeluaran bulan ini.'
-                : 'Belum ada pemasukan bulan ini.',
-            icon: Icons.pie_chart_outline,
-          )
-        else
-          for (final category in categoryTotals)
-            _CategorySummaryTile(
-              category: category,
-              isIncome: selectedType == dashboardIncomeType,
-            ),
+        const SizedBox(height: AppSpacing.xl),
+        const SectionHeader(title: 'Rincian per kategori'),
+        const SizedBox(height: AppSpacing.md),
+        for (var index = 0; index < summary.categoryTotals.length; index++)
+          Column(
+            children: [
+              if (index > 0) const Divider(height: 1, indent: 56),
+              _CategorySummaryTile(category: summary.categoryTotals[index]),
+            ],
+          ),
       ],
     );
   }
@@ -131,131 +161,65 @@ class _SummaryCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final financeColors = theme.extension<FinanceColors>();
-    final balanceColor = summary.balance < 0
-        ? financeColors?.expense ?? theme.colorScheme.error
-        : theme.colorScheme.primary;
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
       children: [
-        Expanded(
-          child: _SummaryCard(
-            title: 'Pemasukan',
-            amount: summary.totalIncome,
-            amountColor: financeColors?.income ?? theme.colorScheme.primary,
-          ),
+        SummaryCard(
+          icon: Icons.account_balance_wallet_outlined,
+          label: 'Saldo bulan ini',
+          amount: summary.balance.abs(),
+          isHero: true,
+          prefix: summary.balance < 0 ? '− ' : '',
         ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _SummaryCard(
-            title: 'Pengeluaran',
-            amount: summary.totalExpense,
-            amountColor: financeColors?.expense ?? theme.colorScheme.error,
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: _SummaryCard(
-            title: 'Saldo',
-            amount: summary.balance.abs(),
-            amountColor: balanceColor,
-            prefix: summary.balance < 0 ? '− ' : '',
-          ),
+        const SizedBox(height: AppSpacing.sm),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: SummaryCard(
+                icon: Icons.south_rounded,
+                label: 'Pemasukan',
+                amount: summary.totalIncome,
+                isIncome: true,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: SummaryCard(
+                icon: Icons.north_rounded,
+                label: 'Pengeluaran',
+                amount: summary.totalExpense,
+                isIncome: false,
+              ),
+            ),
+          ],
         ),
       ],
     );
   }
 }
 
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({
-    required this.title,
-    required this.amount,
-    required this.amountColor,
-    this.prefix = '',
-  });
-
-  final String title;
-  final int amount;
-  final Color amountColor;
-  final String prefix;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: theme.textTheme.labelMedium),
-            const SizedBox(height: 8),
-            Text(
-              '$prefix${formatRupiah(amount)}',
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: amountColor,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _CategorySummaryTile extends StatelessWidget {
-  const _CategorySummaryTile({
-    required this.category,
-    required this.isIncome,
-  });
+  const _CategorySummaryTile({required this.category});
 
   final CategoryTransactionTotal category;
-  final bool isIncome;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final percentageLabel = '${(category.percentage * 100).toStringAsFixed(1)}%';
+    final isIncome = category.type == dashboardIncomeType;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  category.categoryName,
-                  style: theme.textTheme.bodyLarge,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const SizedBox(width: 8),
-              AmountText(
-                amount: category.amount,
-                isIncome: isIncome,
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(width: 8),
-              SizedBox(
-                width: 48,
-                child: Text(
-                  percentageLabel,
-                  textAlign: TextAlign.end,
-                  style: theme.textTheme.bodySmall,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(value: category.percentage.clamp(0.0, 1.0)),
-        ],
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: CategoryAvatar(
+        categoryName: category.categoryName,
+        isIncome: isIncome,
+      ),
+      title: Text(category.categoryName),
+      subtitle: Text(isIncome ? 'Pemasukan' : 'Pengeluaran'),
+      trailing: AmountText(
+        amount: category.amount,
+        isIncome: isIncome,
+        prefix: isIncome ? '+ ' : '− ',
+        style: Theme.of(context).textTheme.bodyMedium,
       ),
     );
   }

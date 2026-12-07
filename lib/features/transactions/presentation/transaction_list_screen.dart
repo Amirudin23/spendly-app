@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../core/widgets/amount_text.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -36,19 +37,36 @@ class TransactionListScreen extends StatelessWidget {
     } else {
       final groups = provider.dailyGroups;
       content = ListView.builder(
+        padding: const EdgeInsets.only(
+          bottom: AppSpacing.floatingActionListPadding,
+        ),
         itemCount: groups.length,
         itemBuilder: (context, index) {
           final group = groups[index];
-          return Column(
-            children: [
-              _DailyTransactionHeader(group: group),
-              for (final transaction in group.transactions)
-                TransactionTile(
-                  transaction: transaction,
-                  onTap: () =>
-                      _openTransactionForm(context, transaction: transaction),
-                ),
-            ],
+          return Card(
+            margin: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.xs,
+            ),
+            child: Column(
+              children: [
+                _DailyTransactionHeader(group: group),
+                for (var index = 0; index < group.transactions.length; index++)
+                  Column(
+                    children: [
+                      if (index > 0)
+                        const Divider(height: 1, indent: 72, endIndent: 16),
+                      TransactionTile(
+                        transaction: group.transactions[index],
+                        onTap: () => _openTransactionForm(
+                          context,
+                          transaction: group.transactions[index],
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
           );
         },
       );
@@ -64,7 +82,7 @@ class TransactionListScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               child: MonthSelector(
                 month: provider.selectedMonth,
                 onMonthChanged: provider.changeMonth,
@@ -117,7 +135,12 @@ class _DailyTransactionHeader extends StatelessWidget {
         : '';
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.xs,
+      ),
       child: Row(
         children: [
           Expanded(

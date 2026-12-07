@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/confirm_dialog.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/user_avatar.dart';
+import '../../../core/theme/theme_provider.dart';
 import '../../categories/presentation/category_master_screen.dart';
 import '../../categories/presentation/category_provider.dart';
 import '../../auth/presentation/auth_provider.dart';
@@ -17,60 +20,88 @@ class SettingsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final provider = context.watch<ProfileProvider>();
     final authProvider = context.watch<AuthProvider>();
+    final themeProvider = context.watch<ThemeProvider>();
     final profile = provider.profile;
+    final isDarkMode =
+        themeProvider.themeMode == ThemeMode.dark ||
+        (themeProvider.themeMode == ThemeMode.system &&
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Pengaturan')),
       body: ListView(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(24),
-            child: Row(
-              children: [
-                UserAvatar(
-                  displayName: profile.displayName,
-                  photoBase64: profile.photoBase64,
-                  photoUrl: profile.photoUrl,
-                  radius: 32,
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        profile.displayName.trim().isEmpty
-                            ? 'Pengguna'
-                            : profile.displayName,
-                        style: theme.textTheme.titleMedium,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (profile.email.isNotEmpty) ...[
-                        const SizedBox(height: 4),
+          Card(
+            margin: const EdgeInsets.all(AppSpacing.lg),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Row(
+                children: [
+                  UserAvatar(
+                    displayName: profile.displayName,
+                    photoBase64: profile.photoBase64,
+                    photoUrl: profile.photoUrl,
+                    radius: 32,
+                  ),
+                  const SizedBox(width: AppSpacing.lg),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          profile.email,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
+                          profile.displayName.trim().isEmpty
+                              ? 'Pengguna'
+                              : profile.displayName,
+                          style: theme.textTheme.titleMedium,
                           overflow: TextOverflow.ellipsis,
                         ),
+                        if (profile.email.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            profile.email,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           if (provider.isLoading) const LinearProgressIndicator(),
           if (provider.errorMessage case final error?)
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+              padding: const EdgeInsets.only(
+                left: AppSpacing.xl,
+                right: AppSpacing.xl,
+                bottom: AppSpacing.md,
+              ),
               child: Text(
                 error,
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ),
           const Divider(height: 1),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              AppSpacing.lg,
+              AppSpacing.lg,
+              AppSpacing.xs,
+            ),
+            child: SectionHeader(title: 'Preferensi'),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.dark_mode_outlined),
+            title: const Text('Mode gelap'),
+            subtitle: const Text('Gunakan tema gelap di aplikasi'),
+            value: isDarkMode,
+            onChanged: themeProvider.setDarkMode,
+          ),
           _SettingsMenuItem(
             icon: Icons.person_outline,
             title: 'Profil',
@@ -79,10 +110,8 @@ class SettingsScreen extends StatelessWidget {
           _SettingsMenuItem(
             icon: Icons.category_outlined,
             title: 'Master Kategori',
-            onTap: () => _openCategoryMaster(
-              context,
-              context.read<CategoryProvider>(),
-            ),
+            onTap: () =>
+                _openCategoryMaster(context, context.read<CategoryProvider>()),
           ),
           _SettingsMenuItem(
             icon: Icons.logout,
@@ -91,7 +120,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           if (authProvider.errorMessage case final error?)
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Text(
                 error,
                 style: TextStyle(color: theme.colorScheme.error),

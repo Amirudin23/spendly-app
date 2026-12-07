@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_spacing.dart';
 import 'auth_provider.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -15,27 +16,27 @@ class LoginScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Image.asset(
-                    'assets/spendly.png',
+                    'assets/images/spendly.png',
                     height: 112,
                     width: 112,
                     fit: BoxFit.contain,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.lg),
                   Text('Spendly', style: theme.textTheme.headlineMedium),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Catat pemasukan dan pengeluaran dengan mudah.',
+                    'Catat keuanganmu, tanpa ribet.',
                     style: theme.textTheme.bodyLarge,
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: AppSpacing.xxl),
                   if (authProvider.errorMessage case final error?) ...[
                     Text(
                       error,
@@ -45,7 +46,7 @@ class LoginScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       semanticsLabel: error,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.lg),
                   ],
                   SizedBox(
                     width: double.infinity,

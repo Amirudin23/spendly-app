@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/rupiah_input_formatter.dart';
@@ -96,14 +97,14 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
         child: Form(
           key: _formKey,
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             children: [
               OutlinedButton.icon(
                 onPressed: _isSubmitting ? null : _selectDate,
                 icon: const Icon(Icons.calendar_month_outlined),
                 label: Text(formatDateWithWeekdayIndonesian(_selectedDate)),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.lg),
               SegmentedButton<String>(
                 segments: const [
                   ButtonSegment<String>(
@@ -120,7 +121,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                 selected: {_selectedType},
                 onSelectionChanged: _isSubmitting ? null : _changeType,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.lg),
               DropdownButtonFormField<String>(
                 key: ValueKey(
                   '$_selectedType-${categories.length}-$_selectedCategoryId',
@@ -136,14 +137,14 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                     value == null || value.isEmpty ? 'Pilih kategori.' : null,
               ),
               if (categoryProvider.isLoading) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.sm),
                 const LinearProgressIndicator(),
               ],
               if (categoryProvider.errorMessage case final error?) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.sm),
                 _FormErrorMessage(message: error),
               ],
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSpacing.lg),
               TextFormField(
                 controller: _descriptionController,
                 enabled: !_isSubmitting,
@@ -154,7 +155,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                 maxLength: 100,
                 maxLines: 2,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.sm),
               TextFormField(
                 controller: _amountController,
                 enabled: !_isSubmitting,
@@ -176,10 +177,10 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                 },
               ),
               if (transactionProvider.errorMessage case final error?) ...[
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.lg),
                 _FormErrorMessage(message: error),
               ],
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.xl),
               Row(
                 children: [
                   if (_isEditing) ...[
@@ -190,7 +191,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                         label: const Text('Hapus'),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSpacing.md),
                   ],
                   Expanded(
                     child: FilledButton.icon(

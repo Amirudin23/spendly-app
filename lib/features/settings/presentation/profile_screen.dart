@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/loading_indicator.dart';
 import '../../../core/widgets/user_avatar.dart';
 import 'profile_provider.dart';
@@ -51,7 +52,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           : Form(
               key: _formKey,
               child: ListView(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(AppSpacing.xl),
                 children: [
                   Center(
                     child: Column(
@@ -62,7 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           photoUrl: profile.photoUrl,
                           radius: 52,
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AppSpacing.md),
                         TextButton.icon(
                           onPressed: provider.isSaving ? null : _selectPhoto,
                           icon: const Icon(Icons.photo_library_outlined),
@@ -71,7 +72,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.lg),
                   TextFormField(
                     controller: _nameController,
                     enabled: !provider.isSaving,
@@ -83,7 +84,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ? 'Nama tidak boleh kosong.'
                         : null,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.sm),
                   TextFormField(
                     initialValue: profile.email,
                     readOnly: true,
@@ -93,7 +94,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   if (provider.errorMessage case final error?) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.md),
                     Text(
                       error,
                       style: TextStyle(
@@ -101,7 +102,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.xl),
                   FilledButton.icon(
                     onPressed: provider.isSaving ? null : _saveProfile,
                     icon: provider.isSaving
