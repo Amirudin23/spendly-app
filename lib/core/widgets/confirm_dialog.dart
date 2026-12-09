@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dialog_actions.dart';
+
 class ConfirmDialog extends StatelessWidget {
   const ConfirmDialog({
     required this.title,
@@ -20,13 +22,11 @@ class ConfirmDialog extends StatelessWidget {
       title: Text(title),
       content: Text(message),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(cancelLabel),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(confirmLabel),
+        DialogActions(
+          cancelLabel: cancelLabel,
+          confirmLabel: confirmLabel,
+          onCancel: () => Navigator.of(context).pop(false),
+          onConfirm: () => Navigator.of(context).pop(true),
         ),
       ],
     );

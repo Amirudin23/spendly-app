@@ -73,10 +73,13 @@ class TransactionListScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton(
         onPressed: () => _openTransactionForm(context),
-        icon: const Icon(Icons.add),
-        label: const Text('Tambah'),
+        tooltip: 'Tambah transaksi',
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.add_rounded),
       ),
       body: SafeArea(
         child: Column(

@@ -2,48 +2,33 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
+import 'app_svg_icon.dart';
 import 'amount_text.dart';
 
 class SummaryCard extends StatelessWidget {
   const SummaryCard({
-    required this.icon,
+    required this.iconAsset,
     required this.label,
     required this.amount,
-    this.isIncome,
-    this.color,
-    this.isHero = false,
-    this.prefix = '',
+    required this.isIncome,
     super.key,
   });
 
-  final IconData icon;
+  final String iconAsset;
   final String label;
   final int amount;
-  final bool? isIncome;
-  final Color? color;
-  final bool isHero;
-  final String prefix;
+  final bool isIncome;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<AppColors>()!;
-    final amountColor = isHero
-        ? theme.colorScheme.onPrimary
-        : color ??
-              (isIncome == null
-                  ? theme.colorScheme.primary
-                  : isIncome!
-                  ? colors.income
-                  : colors.expense);
-    final containerColor = isIncome == null
-        ? theme.colorScheme.primaryContainer
-        : isIncome!
+    final amountColor = isIncome ? colors.income : colors.expense;
+    final containerColor = isIncome
         ? colors.incomeContainer
         : colors.expenseContainer;
 
     return Card(
-      color: isHero ? theme.colorScheme.primary : null,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
@@ -51,27 +36,15 @@ class SummaryCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: AppSpacing.summaryIconRadius,
-              backgroundColor: isHero
-                  ? theme.colorScheme.onPrimary.withValues(alpha: 0.12)
-                  : containerColor,
-              child: Icon(
-                icon,
-                size: 18,
-                color: isHero ? theme.colorScheme.onPrimary : amountColor,
-              ),
+              backgroundColor: containerColor,
+              child: AppSvgIcon(asset: iconAsset, size: 18, color: amountColor),
             ),
             const SizedBox(height: AppSpacing.sm),
-            Text(
-              label,
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: isHero ? theme.colorScheme.onPrimary : null,
-              ),
-            ),
+            Text(label, style: theme.textTheme.labelMedium),
             const SizedBox(height: AppSpacing.xs),
             AmountText(
               amount: amount,
-              isIncome: isIncome ?? true,
-              prefix: prefix,
+              isIncome: isIncome,
               color: amountColor,
               style: theme.textTheme.titleSmall?.copyWith(
                 color: amountColor,

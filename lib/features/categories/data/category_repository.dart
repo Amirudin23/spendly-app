@@ -30,7 +30,7 @@ class CategoryRepository {
 
   Future<void> deleteCategory(String id) async {
     if (!isCustomCategoryId(id)) {
-      throw ArgumentError('Kategori bawaan tidak dapat dihapus.');
+      throw ArgumentError('Kategori default tidak dapat dihapus.');
     }
 
     final box = await _box;

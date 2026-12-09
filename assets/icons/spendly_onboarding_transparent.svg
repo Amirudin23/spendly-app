@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" font-family="Poppins, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Spendly - lihat transaksi bulanan</title>
+  <defs>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0B1426" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#0B1426" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phoneFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F9FBFE"/>
+      <stop offset="1" stop-color="#DDE8F6"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFAA45"/>
+      <stop offset="1" stop-color="#F88A1A"/>
+    </linearGradient>
+    <linearGradient id="chairG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCE6E3"/>
+      <stop offset="1" stop-color="#F3C6C1"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3F80E4"/>
+      <stop offset="1" stop-color="#2358B6"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B4DAA"/>
+      <stop offset="1" stop-color="#0C2F78"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE297"/>
+      <stop offset="1" stop-color="#F8A02A"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D4E8F8"/>
+      <stop offset="1" stop-color="#9CC5E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+      
+  <!-- wall calendar -->
+  <rect x="72" y="156" width="112" height="124" rx="12" fill="#FFFFFF" stroke="#C6D8EE" stroke-width="3"/>
+  <path d="M72,168 C72,161 77,156 84,156 L172,156 C179,156 184,161 184,168 L184,184 L72,184 Z" fill="#F88A1A"/>
+  <rect x="96" y="146" width="8" height="20" rx="4" fill="#C6D8EE"/>
+  <rect x="152" y="146" width="8" height="20" rx="4" fill="#C6D8EE"/>
+  <g fill="#CADBF0">
+    <circle cx="92" cy="206" r="4"/><circle cx="112" cy="206" r="4"/><circle cx="132" cy="206" r="4"/><circle cx="152" cy="206" r="4"/><circle cx="172" cy="206" r="4"/>
+    <circle cx="92" cy="226" r="4"/><circle cx="112" cy="226" r="4"/><circle cx="132" cy="226" r="4"/><circle cx="152" cy="226" r="4"/><circle cx="172" cy="226" r="4"/>
+    <circle cx="92" cy="246" r="4"/><circle cx="112" cy="246" r="4"/><circle cx="132" cy="246" r="4"/><circle cx="172" cy="246" r="4"/>
+    <circle cx="92" cy="266" r="4"/><circle cx="112" cy="266" r="4"/>
+  </g>
+  <circle cx="152" cy="246" r="9" fill="#00357A"/>
+  <circle cx="132" cy="266" r="4" fill="#CADBF0"/>
+  <circle cx="118" cy="335" r="26" fill="none" stroke="#CADBF0" stroke-width="9"/>
+
+  <!-- shelf -->
+  <rect x="190" y="442" width="10" height="30" rx="3" fill="#C9D9EE"/>
+  <rect x="170" y="434" width="250" height="8" rx="4" fill="#C3D5EB"/>
+  <rect x="170" y="420" width="250" height="14" rx="7" fill="#FFFFFF"/>
+  <path d="M216,372 C208,340 206,318 212,298 C220,320 224,345 222,372 Z" fill="#1F6A5A"/>
+  <path d="M220,372 C232,350 246,336 258,330 C256,350 244,362 230,372 Z" fill="#3E9C86"/>
+  <path d="M212,372 C200,356 188,346 176,342 C180,358 192,368 206,374 Z" fill="#2F7D6D"/>
+  <path d="M192,382 L240,382 L234,420 L198,420 Z" fill="url(#pot)"/>
+  <rect x="188" y="372" width="56" height="12" rx="5" fill="#B5D6F0"/>
+  <!-- coin stacks on shelf -->
+  <g stroke="#E9871B" stroke-width="2">
+    <rect x="300" y="408" width="48" height="12" rx="6" fill="url(#coin)"/>
+    <rect x="300" y="396" width="48" height="12" rx="6" fill="url(#coin)"/>
+    <rect x="300" y="384" width="48" height="12" rx="6" fill="url(#coin)"/>
+    <rect x="300" y="372" width="48" height="12" rx="6" fill="url(#coin)"/>
+    <rect x="300" y="360" width="48" height="12" rx="6" fill="url(#coin)"/>
+    <rect x="358" y="408" width="48" height="12" rx="6" fill="url(#coin)"/>
+    <rect x="358" y="396" width="48" height="12" rx="6" fill="url(#coin)"/>
+    <rect x="358" y="384" width="48" height="12" rx="6" fill="url(#coin)"/>
+  </g>
+
+  <!-- floating coins -->
+  <g>
+    <circle cx="353" cy="236" r="22" fill="#E9871B"/>
+    <circle cx="350" cy="233" r="22" fill="url(#coin)"/>
+    <circle cx="350" cy="233" r="14" fill="none" stroke="#F0902A" stroke-width="3.5"/>
+    <circle cx="288" cy="300" r="15" fill="#E9871B"/>
+    <circle cx="286" cy="297" r="15" fill="url(#coin)"/>
+    <circle cx="286" cy="297" r="9" fill="none" stroke="#F0902A" stroke-width="3"/>
+  </g>
+
+  <!-- floor shadows -->
+  <ellipse cx="600" cy="970" rx="215" ry="16" fill="url(#shadow)"/>
+  <ellipse cx="235" cy="1046" rx="195" ry="17" fill="url(#shadow)"/>
+  <ellipse cx="440" cy="1010" rx="75" ry="9" fill="url(#shadow)"/>
+  <ellipse cx="832" cy="1036" rx="66" ry="9" fill="url(#shadow)"/>
+
+  <!-- ============ PHONE ============ -->
+  <rect x="434" y="144" width="350" height="830" rx="48" fill="#A5BDDC"/>
+  <rect x="420" y="130" width="350" height="830" rx="48" fill="url(#phoneFront)" stroke="#C3D5EB" stroke-width="3"/>
+  <rect x="440" y="150" width="310" height="790" rx="32" fill="#FFFFFF"/>
+  <rect x="560" y="158" width="70" height="18" rx="9" fill="#26354D"/>
+
+  <!-- header -->
+  <text x="456" y="214" font-size="17" font-weight="600" fill="#0F1F3D">Transaksi</text>
+  <circle cx="718" cy="205" r="15" fill="#EEF3FA"/>
+  <path d="M711,201 L725,201 M711,206 L725,206 M711,211 L725,211" stroke="#5B6B84" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- month selector -->
+  <rect x="456" y="228" width="278" height="42" rx="21" fill="#F1F5FB"/>
+  <path d="M484,243 L476,249 L484,255" fill="none" stroke="#00357A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="595" y="254" font-size="14" font-weight="600" fill="#0F1F3D" text-anchor="middle">Desember 2026</text>
+  <path d="M706,243 L714,249 L706,255" fill="none" stroke="#00357A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- day 1 -->
+  <text x="456" y="300" font-size="11.5" font-weight="600" fill="#5B6B84">Selasa, 8 Des 2026</text>
+  <text x="734" y="300" font-size="11" fill="#7A89A1" text-anchor="end">−Rp 95.000</text>
+
+  <rect x="456" y="310" width="278" height="54" rx="16" fill="#FFFFFF" stroke="#DCE6F3"/>
+  <circle cx="484" cy="337" r="16" fill="#C62828" opacity=".14"/>
+  <text x="484" y="342.5" font-size="14" font-weight="600" fill="#C62828" text-anchor="middle">M</text>
+  <text x="508" y="333" font-size="12.5" font-weight="600" fill="#0F1F3D">Makanan</text>
+  <text x="508" y="349" font-size="10" fill="#7A89A1">Makan siang</text>
+  <text x="718" y="342" font-size="12.5" font-weight="700" fill="#C62828" text-anchor="end">−Rp 45.000</text>
+
+  <rect x="456" y="370" width="278" height="54" rx="16" fill="#FFFFFF" stroke="#DCE6F3"/>
+  <circle cx="484" cy="397" r="16" fill="#C62828" opacity=".14"/>
+  <text x="484" y="402.5" font-size="14" font-weight="600" fill="#C62828" text-anchor="middle">T</text>
+  <text x="508" y="393" font-size="12.5" font-weight="600" fill="#0F1F3D">Transportasi</text>
+  <text x="508" y="409" font-size="10" fill="#7A89A1">Ojek ke kantor</text>
+  <text x="718" y="402" font-size="12.5" font-weight="700" fill="#C62828" text-anchor="end">−Rp 50.000</text>
+
+  <!-- day 2 -->
+  <text x="456" y="452" font-size="11.5" font-weight="600" fill="#5B6B84">Senin, 7 Des 2026</text>
+  <text x="734" y="452" font-size="11" fill="#7A89A1" text-anchor="end">+Rp 5.680.000</text>
+
+  <rect x="456" y="462" width="278" height="54" rx="16" fill="#FFFFFF" stroke="#DCE6F3"/>
+  <circle cx="484" cy="489" r="16" fill="#1B7F4F" opacity=".16"/>
+  <text x="484" y="494.5" font-size="14" font-weight="600" fill="#1B7F4F" text-anchor="middle">G</text>
+  <text x="508" y="485" font-size="12.5" font-weight="600" fill="#0F1F3D">Gaji</text>
+  <text x="508" y="501" font-size="10" fill="#7A89A1">Gaji bulanan</text>
+  <text x="718" y="494" font-size="12.5" font-weight="700" fill="#1B7F4F" text-anchor="end">+Rp 6.000.000</text>
+
+  <rect x="456" y="522" width="278" height="54" rx="16" fill="#FFFFFF" stroke="#DCE6F3"/>
+  <circle cx="484" cy="549" r="16" fill="#C62828" opacity=".14"/>
+  <text x="484" y="554.5" font-size="14" font-weight="600" fill="#C62828" text-anchor="middle">B</text>
+  <text x="508" y="545" font-size="12.5" font-weight="600" fill="#0F1F3D">Belanja</text>
+  <text x="508" y="561" font-size="10" fill="#7A89A1">Belanja bulanan</text>
+  <text x="718" y="554" font-size="12.5" font-weight="700" fill="#C62828" text-anchor="end">−Rp 320.000</text>
+
+  <!-- day 3 -->
+  <text x="456" y="604" font-size="11.5" font-weight="600" fill="#5B6B84">Sabtu, 5 Des 2026</text>
+  <text x="734" y="604" font-size="11" fill="#7A89A1" text-anchor="end">−Rp 135.000</text>
+
+  <rect x="456" y="614" width="278" height="54" rx="16" fill="#FFF7EC" stroke="#F88A1A" stroke-width="2"/>
+  <circle cx="484" cy="641" r="16" fill="#C62828" opacity=".14"/>
+  <text x="484" y="646.5" font-size="14" font-weight="600" fill="#C62828" text-anchor="middle">H</text>
+  <text x="508" y="637" font-size="12.5" font-weight="600" fill="#0F1F3D">Hiburan</text>
+  <text x="508" y="653" font-size="10" fill="#7A89A1">Nonton bioskop</text>
+  <text x="718" y="646" font-size="12.5" font-weight="700" fill="#C62828" text-anchor="end">−Rp 75.000</text>
+
+  <rect x="456" y="674" width="278" height="54" rx="16" fill="#FFFFFF" stroke="#DCE6F3"/>
+  <circle cx="484" cy="701" r="16" fill="#C62828" opacity=".14"/>
+  <text x="484" y="706.5" font-size="14" font-weight="600" fill="#C62828" text-anchor="middle">K</text>
+  <text x="508" y="697" font-size="12.5" font-weight="600" fill="#0F1F3D">Kesehatan</text>
+  <text x="508" y="713" font-size="10" fill="#7A89A1">Beli vitamin</text>
+  <text x="718" y="706" font-size="12.5" font-weight="700" fill="#C62828" text-anchor="end">−Rp 60.000</text>
+
+  <!-- FAB -->
+  <rect x="668" y="776" width="60" height="60" rx="20" fill="#D9710A"/>
+  <rect x="668" y="770" width="60" height="60" rx="20" fill="url(#orange)"/>
+  <path d="M698,786 L698,814 M684,800 L712,800" stroke="#1A1100" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- bottom nav (Transaksi active) -->
+  <rect x="456" y="858" width="278" height="64" rx="22" fill="#EEF3FA"/>
+  <rect x="468" y="878" width="24" height="24" rx="6" fill="none" stroke="#7E8DA6" stroke-width="2.4"/>
+  <path d="M474,890 L486,890 M480,884 L480,896" stroke="#7E8DA6" stroke-width="0" />
+  <rect x="474" y="884" width="5" height="5" rx="1.5" fill="#7E8DA6"/>
+  <rect x="481" y="884" width="5" height="5" rx="1.5" fill="#7E8DA6"/>
+  <rect x="474" y="891" width="5" height="5" rx="1.5" fill="#7E8DA6"/>
+  <rect x="481" y="891" width="5" height="5" rx="1.5" fill="#7E8DA6"/>
+  <rect x="558" y="868" width="74" height="44" rx="20" fill="#00357A"/>
+  <rect x="583" y="879" width="24" height="26" rx="5" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+  <path d="M589,888 L601,888 M589,894 L601,894" stroke="#F88A1A" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="684" cy="892" r="9" fill="none" stroke="#7E8DA6" stroke-width="2.4"/>
+  <circle cx="684" cy="892" r="3" fill="#7E8DA6"/>
+
+  <!-- ============ PLANT (right) ============ -->
+  <path d="M815,938 C812,900 806,860 806,832" fill="none" stroke="#3C9A5F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M834,938 C836,890 838,840 836,802" fill="none" stroke="#3C9A5F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M852,938 C856,900 862,870 862,848" fill="none" stroke="#3C9A5F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M830,942 C800,924 786,894 790,864 C812,884 826,912 832,942 Z" fill="#4DB373"/>
+  <path d="M838,942 C862,929 880,899 876,874 C854,890 842,912 838,942 Z" fill="#3C9A5F"/>
+  <path d="M791,832 C788,810 798,794 806,792 C814,794 824,810 821,832 C814,840 798,840 791,832 Z" fill="#F88A1A"/>
+  <path d="M799,834 C795,816 802,800 806,796 C810,800 817,816 813,834 Z" fill="#FFB05A" opacity=".75"/>
+  <path d="M821,804 C818,782 828,766 836,764 C844,766 854,782 851,804 C844,812 828,812 821,804 Z" fill="#FFC845"/>
+  <path d="M829,806 C825,788 832,772 836,768 C840,772 847,788 843,806 Z" fill="#FFDD80" opacity=".8"/>
+  <path d="M847,850 C844,828 854,812 862,810 C870,812 880,828 877,850 C870,858 854,858 847,850 Z" fill="#E4572E"/>
+  <path d="M855,852 C851,834 858,818 862,814 C866,818 873,834 869,852 Z" fill="#F2825A" opacity=".8"/>
+  <path d="M798,950 L868,950 L860,1032 L806,1032 Z" fill="url(#pot)"/>
+  <rect x="792" y="936" width="82" height="20" rx="8" fill="#B5D6F0"/>
+  <rect x="803" y="990" width="58" height="8" fill="#6FA3D3" opacity=".75"/>
+
+  <!-- ============ CHAIR ============ -->
+  <path d="M118,945 L142,945 L136,1042 L124,1042 Z" fill="#E6C48F"/>
+  <path d="M336,945 L360,945 L354,1042 L342,1042 Z" fill="#EBCB9C"/>
+  <rect x="76" y="598" width="135" height="348" rx="62" fill="#EBB1AD"/>
+  <rect x="60" y="612" width="135" height="334" rx="60" fill="url(#chairG)"/>
+  <path d="M84,650 C72,720 72,790 84,860" fill="none" stroke="#E5A8A3" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <rect x="90" y="858" width="290" height="92" rx="38" fill="url(#chairG)"/>
+  <rect x="104" y="930" width="262" height="24" rx="12" fill="#E8A9A5"/>
+  <path d="M120,950 C200,960 280,960 350,950" fill="none" stroke="#DE9A96" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+
+  <!-- ============ PERSON ============ -->
+  <!-- far arm holding a mug -->
+  <path d="M250,668 L296,726" fill="none" stroke="#2A63C4" stroke-width="32" stroke-linecap="round"/>
+  <path d="M296,726 L312,742 L350,704" fill="none" stroke="#E9A47C" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M344,652 C338,644 350,640 344,632 M358,652 C352,644 364,640 358,632" fill="none" stroke="#C3D5EB" stroke-width="3" stroke-linecap="round"/>
+  <path d="M368,672 C386,672 386,698 368,698" fill="none" stroke="#D3E0F1" stroke-width="5"/>
+  <rect x="332" y="662" width="38" height="42" rx="9" fill="#FFFFFF" stroke="#D3E0F1" stroke-width="2"/>
+  <rect x="332" y="678" width="38" height="9" fill="#F88A1A"/>
+  <circle cx="350" cy="704" r="13" fill="#EFAA82"/>
+
+  <!-- torso -->
+  <rect x="224" y="604" width="30" height="42" rx="14" fill="#EFAA82"/>
+  <path d="M185,836 C172,770 172,700 190,660 C205,632 270,632 285,665 C300,710 300,780 292,836 Z" fill="url(#shirt)"/>
+  <path d="M212,642 C224,654 252,654 264,642" fill="none" stroke="#F88A1A" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- head -->
+  <ellipse cx="240" cy="566" rx="45" ry="49" fill="#F5BB94"/>
+  <ellipse cx="221" cy="574" rx="9" ry="12" fill="#E8A27A"/>
+  <ellipse cx="285" cy="576" rx="7" ry="6" fill="#F5BB94"/>
+  <ellipse cx="264" cy="560" rx="4.5" ry="6.5" fill="#2A1B1B"/>
+  <circle cx="265.5" cy="558" r="1.6" fill="#FFFFFF"/>
+  <path d="M255,545 Q265,540 275,544" fill="none" stroke="#5A2D2D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M258,589 Q270,600 283,587" fill="none" stroke="#B5503A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="258" cy="579" r="9" fill="#F29A88" opacity=".5"/>
+  <path d="M194,566 C186,520 214,498 252,498 C282,498 298,516 293,542 C277,528 252,526 232,540 C218,550 212,570 208,596 C200,590 195,580 194,566 Z" fill="#5A2D2D"/>
+  <path d="M258,502 C276,482 308,490 306,518 C298,508 284,506 272,514 Z" fill="#5A2D2D"/>
+
+  <!-- legs -->
+  <path d="M372,832 L432,832 C436,880 440,930 442,968 L386,968 C382,920 378,880 372,832 Z" fill="url(#pants)"/>
+  <rect x="382" y="942" width="62" height="22" rx="8" fill="#2F6CCB"/>
+  <rect x="176" y="800" width="235" height="60" rx="30" fill="url(#pants)"/>
+  <path d="M386,962 L442,962 L494,975 C503,979 503,992 493,994 L394,994 C383,994 381,978 386,962 Z" fill="#FFFFFF"/>
+  <path d="M387,990 L496,990 C497,1001 492,1005 482,1005 L394,1005 C385,1005 384,997 387,990 Z" fill="#1B2A41"/>
+  <path d="M410,970 L424,990 M422,968 L436,988" stroke="#1B2A41" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- near arm raised with magnifier -->
+  <path d="M252,684 L296,738" fill="none" stroke="#2A63C4" stroke-width="36" stroke-linecap="round"/>
+  <path d="M298,740 L320,772 L398,728" fill="none" stroke="#F2B08A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M404,724 L437,684" fill="none" stroke="#C86A0E" stroke-width="12" stroke-linecap="round"/>
+  <path d="M404,724 L437,684" fill="none" stroke="#F88A1A" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="404" cy="726" r="15" fill="#F5BB94"/>
+  <circle cx="414" cy="716" r="9" fill="#F5BB94"/>
+  <circle cx="462" cy="650" r="41" fill="#CFE6FF" opacity=".22"/>
+  <circle cx="462" cy="650" r="41" fill="none" stroke="#C86A0E" stroke-width="10"/>
+  <circle cx="462" cy="650" r="41" fill="none" stroke="#F88A1A" stroke-width="7"/>
+  <path d="M436,632 C442,618 454,612 468,612" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4MTMzN2FkZC1lNmYyLTQ1OTgtYTk4My0zZDM2YWYwMGQ3ZTYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIFz4sYx3IeYd3G5g1ZHbPkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMGM2NWI1NC1kYWRhLTQ1M2MtYTc2Yy05MjM2ZGJiOTlmNDJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNokR2/T7zaL+mnK1uVDyWUXAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggyBVflfahgbtVK8J3VP31QSMkKwy7zl8CHUnFpZYqcRakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGzyafIP3TMxAecDhYRosBAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIv1KNzEGZK0Kn86xYq4UVcLuL4hj0vKgtj40vsQ2SGlZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUJuZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjgxMzM3YWRkLWU2ZjItNDU5OC1hOTgzLTNkMzZhZjAwZDdlNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjJlYTk4Mjk1LTY0ZGItNGU3Yy1iZWExLTBjOGJkYWM3MDkzMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDIFV+V9qGBu1UrwndU/fVBIyQrDLvOXwIdScWllipxFqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGYJMrrs8WtJ2qpN+SpJfn3uzyhfoA4nPU6XTTU4xG9qiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7GQ+xnVAlhfmfeaNBmKdjOtsZ2N34Rxqz3cyU3WYUo10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLBBuK21B7tiAqRXyxsJOqDIKuJvjet+U4S5EIjgLqM4d7jRnQ3vEbJm7SIHgzWX5oO3jSTwRmOY9LSJe+J46kg=</c2pa:manifest></metadata></svg>

@@ -20,6 +20,7 @@ dependencies:
   image_picker: ^1.2.4
   material_ui: ^1.12.0
   file_picker: ^13.5.0
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -37,8 +38,10 @@ flutter_launcher_icons:
 flutter:
   uses-material-design: true
   assets:
+    - assets/icons/
     - assets/images/spendly.png
     - assets/images/spendly-icon.png
+    - assets/images/spendly_onboarding_transparent.png
     - assets/docs/template_transaksi.csv
   fonts:
     - family: Poppins

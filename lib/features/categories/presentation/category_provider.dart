@@ -102,7 +102,7 @@ class CategoryProvider extends ChangeNotifier {
       return false;
     }
     if (categoryToDelete.isDefault) {
-      _errorMessage = 'Kategori bawaan tidak dapat dihapus.';
+      _errorMessage = 'Kategori default tidak dapat dihapus.';
       _notifyListeners();
       return false;
     }

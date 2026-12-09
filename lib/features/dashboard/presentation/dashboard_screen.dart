@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/constants/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/amount_text.dart';
 import '../../../core/widgets/category_avatar.dart';
@@ -140,7 +141,7 @@ class _DashboardContent extends StatelessWidget {
       children: [
         _SummaryCards(summary: summary),
         const SizedBox(height: AppSpacing.xl),
-        const SectionHeader(title: 'Rincian per kategori'),
+        const SectionHeader(title: 'Rincian Kategori'),
         const SizedBox(height: AppSpacing.md),
         for (var index = 0; index < summary.categoryTotals.length; index++)
           Column(
@@ -161,37 +162,25 @@ class _SummaryCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SummaryCard(
-          icon: Icons.account_balance_wallet_outlined,
-          label: 'Saldo bulan ini',
-          amount: summary.balance.abs(),
-          isHero: true,
-          prefix: summary.balance < 0 ? '− ' : '',
+        Expanded(
+          child: SummaryCard(
+            iconAsset: AppIcons.income,
+            label: 'Pemasukan',
+            amount: summary.totalIncome,
+            isIncome: true,
+          ),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: SummaryCard(
-                icon: Icons.south_rounded,
-                label: 'Pemasukan',
-                amount: summary.totalIncome,
-                isIncome: true,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: SummaryCard(
-                icon: Icons.north_rounded,
-                label: 'Pengeluaran',
-                amount: summary.totalExpense,
-                isIncome: false,
-              ),
-            ),
-          ],
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: SummaryCard(
+            iconAsset: AppIcons.expense,
+            label: 'Pengeluaran',
+            amount: summary.totalExpense,
+            isIncome: false,
+          ),
         ),
       ],
     );

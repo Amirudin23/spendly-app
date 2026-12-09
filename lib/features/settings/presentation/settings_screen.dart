@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/constants/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/app_svg_icon.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/user_avatar.dart';
@@ -105,18 +107,18 @@ class SettingsScreen extends StatelessWidget {
             onChanged: themeProvider.setDarkMode,
           ),
           _SettingsMenuItem(
-            icon: Icons.person_outline,
+            icon: const AppSvgIcon(asset: AppIcons.profile),
             title: 'Profil',
             onTap: () => _openProfile(context, provider),
           ),
           _SettingsMenuItem(
-            icon: Icons.category_outlined,
+            icon: const AppSvgIcon(asset: AppIcons.category),
             title: 'Master Kategori',
             onTap: () =>
                 _openCategoryMaster(context, context.read<CategoryProvider>()),
           ),
           _SettingsMenuItem(
-            icon: Icons.file_upload_outlined,
+            icon: const AppSvgIcon(asset: AppIcons.import),
             title: 'Impor Transaksi',
             onTap: () => _openTransactionImport(
               context,
@@ -124,8 +126,12 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           _SettingsMenuItem(
-            icon: Icons.logout,
+            icon: AppSvgIcon(
+              asset: AppIcons.logout,
+              color: theme.colorScheme.error,
+            ),
             title: 'Keluar',
+            color: theme.colorScheme.error,
             onTap: () => _confirmSignOut(context),
           ),
           if (authProvider.errorMessage case final error?)
@@ -201,18 +207,20 @@ class _SettingsMenuItem extends StatelessWidget {
   const _SettingsMenuItem({
     required this.icon,
     required this.title,
+    this.color,
     this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
+  final Color? color;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
+      leading: icon,
+      title: Text(title, style: color == null ? null : TextStyle(color: color)),
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     );

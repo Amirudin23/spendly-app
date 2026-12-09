@@ -58,13 +58,17 @@ class AppTheme {
 
   static ThemeData _build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
+    final scaffoldBackgroundColor = isDark
+        ? const Color(0xFF0F1623)
+        : const Color(0xFFF7F9FC);
+    final textTheme = _textTheme(isDark);
     final colorScheme =
         ColorScheme.fromSeed(
           seedColor: _primary,
           brightness: brightness,
         ).copyWith(
-          primary: isDark ? const Color(0xFFA9C7FF) : _primary,
-          onPrimary: isDark ? const Color(0xFF00285C) : const Color(0xFFFFFFFF),
+          primary: _primary,
+          onPrimary: const Color(0xFFFFFFFF),
           secondary: _secondary,
           onSecondary: const Color(0xFF1A1100),
           surface: isDark ? const Color(0xFF182131) : const Color(0xFFFFFFFF),
@@ -75,17 +79,34 @@ class AppTheme {
       useMaterial3: true,
       fontFamily: 'Poppins',
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: isDark
-          ? const Color(0xFF0F1623)
-          : const Color(0xFFF7F9FC),
-      textTheme: _textTheme(isDark),
-      appBarTheme: const AppBarTheme(elevation: 0, scrolledUnderElevation: 0),
-      navigationBarTheme: const NavigationBarThemeData(
+      scaffoldBackgroundColor: scaffoldBackgroundColor,
+      textTheme: textTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: scaffoldBackgroundColor,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+      actionIconTheme: const ActionIconThemeData(
+        backButtonIconBuilder: _buildBackButtonIcon,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
         elevation: 0,
         height: 72,
+        indicatorColor: colorScheme.primary.withValues(alpha: 0.12),
+        iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: isSelected
+                ? (isDark ? colorScheme.onSurface : colorScheme.primary)
+                : colorScheme.onSurfaceVariant,
+          );
+        }),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
@@ -94,6 +115,9 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
+          foregroundColor: isDark
+              ? const Color(0xFFFFFFFF)
+              : colorScheme.primary,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
@@ -120,6 +144,28 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.dialogRadius),
         ),
+        titleTextStyle: textTheme.titleMedium?.copyWith(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          0,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.dialogRadius),
+        ),
+        cancelButtonStyle: OutlinedButton.styleFrom(
+          foregroundColor: colorScheme.onSurface,
+        ),
+        confirmButtonStyle: FilledButton.styleFrom(
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
+        ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         shape: RoundedRectangleBorder(
@@ -132,8 +178,9 @@ class AppTheme {
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: _secondary,
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: colorScheme.secondary,
+        foregroundColor: colorScheme.onSecondary,
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
@@ -158,6 +205,9 @@ class AppTheme {
       ],
     );
   }
+
+  static Widget _buildBackButtonIcon(BuildContext context) =>
+      const Icon(Icons.chevron_left);
 
   static TextTheme _textTheme(bool isDark) {
     final base = ThemeData(

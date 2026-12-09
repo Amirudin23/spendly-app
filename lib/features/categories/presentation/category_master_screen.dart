@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/app_segmented_toggle.dart';
 import '../../../core/widgets/confirm_dialog.dart';
+import '../../../core/widgets/dialog_actions.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/loading_indicator.dart';
@@ -35,6 +37,9 @@ class _CategoryMasterScreenState extends State<CategoryMasterScreen> {
       content = categories.isEmpty
           ? const EmptyState(message: 'Belum ada kategori untuk tipe ini.')
           : ListView.builder(
+              padding: const EdgeInsets.only(
+                bottom: AppSpacing.floatingActionListPadding,
+              ),
               itemCount: categories.length,
               itemBuilder: (context, index) => _CategoryTile(
                 category: categories[index],
@@ -47,42 +52,36 @@ class _CategoryMasterScreenState extends State<CategoryMasterScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Master Kategori'),
-        actions: [
-          IconButton(
-            tooltip: 'Tambah kategori',
-            onPressed: provider.isLoading
-                ? null
-                : () => _showAddCategoryDialog(context, provider),
-            icon: const Icon(Icons.add),
-          ),
-        ],
+      floatingActionButton: FloatingActionButton(
+        onPressed: provider.isLoading
+            ? null
+            : () => _showAddCategoryDialog(context, provider),
+        tooltip: 'Tambah kategori',
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.add_rounded),
       ),
+      appBar: AppBar(title: const Text('Master Kategori')),
       body: SafeArea(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment<String>(
+              child: AppSegmentedToggle<String>(
+                options: const [
+                  AppSegmentedOption(
                     value: expenseCategoryType,
-                    label: Text('Pengeluaran'),
-                    icon: Icon(Icons.arrow_upward),
+                    label: 'Pengeluaran',
                   ),
-                  ButtonSegment<String>(
+                  AppSegmentedOption(
                     value: incomeCategoryType,
-                    label: Text('Pemasukan'),
-                    icon: Icon(Icons.arrow_downward),
+                    label: 'Pemasukan',
                   ),
                 ],
-                selected: {_selectedType},
-                onSelectionChanged: (selection) {
-                  if (selection.isNotEmpty) {
-                    setState(() => _selectedType = selection.first);
-                  }
-                },
+                selected: _selectedType,
+                onSelectionChanged: (type) =>
+                    setState(() => _selectedType = type),
               ),
             ),
             if (provider.errorMessage case final error?
@@ -141,8 +140,8 @@ class _CategoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDefault = category.isDefault;
     final theme = Theme.of(context);
+    final labelStyle = theme.chipTheme.labelStyle ?? theme.textTheme.labelLarge;
     return ListTile(
-      leading: Icon(isDefault ? Icons.lock_outline : Icons.label_outline),
       title: Text(category.name),
       subtitle: Text.rich(
         TextSpan(
@@ -154,7 +153,16 @@ class _CategoryTile extends StatelessWidget {
         ),
       ),
       trailing: isDefault
-          ? const Chip(label: Text('Bawaan'))
+          ? Chip(
+              label: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.lock_outline, size: labelStyle?.fontSize),
+                  const SizedBox(width: AppSpacing.xs),
+                  Text('Default', style: labelStyle),
+                ],
+              ),
+            )
           : IconButton(
               tooltip: 'Hapus kategori ${category.name}',
               onPressed: onDelete,
@@ -190,45 +198,60 @@ class _AddCategoryDialogState extends State<_AddCategoryDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Tambah kategori'),
+      title: const Text('Tambah Kategori'),
+      actionsPadding: const EdgeInsets.fromLTRB(
+        AppSpacing.xl,
+        0,
+        AppSpacing.xl,
+        AppSpacing.lg,
+      ),
       content: Form(
         key: _formKey,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextFormField(
-              controller: _nameController,
-              enabled: !_isSubmitting,
-              autofocus: true,
-              maxLength: 30,
-              decoration: const InputDecoration(labelText: 'Nama kategori'),
-              validator: (value) => value == null || value.trim().isEmpty
-                  ? 'Nama kategori tidak boleh kosong.'
-                  : null,
+            SizedBox(
+              width: double.infinity,
+              child: TextFormField(
+                controller: _nameController,
+                enabled: !_isSubmitting,
+                autofocus: true,
+                maxLength: 30,
+                decoration: const InputDecoration(
+                  labelText: 'Nama kategori',
+                  constraints: BoxConstraints(
+                    minHeight: AppSpacing.inputHeight,
+                  ),
+                ),
+                validator: (value) => value == null || value.trim().isEmpty
+                    ? 'Nama kategori tidak boleh kosong.'
+                    : null,
+              ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            SegmentedButton<String>(
-              segments: const [
-                ButtonSegment<String>(
-                  value: expenseCategoryType,
-                  label: Text('Pengeluaran'),
-                ),
-                ButtonSegment<String>(
-                  value: incomeCategoryType,
-                  label: Text('Pemasukan'),
-                ),
-              ],
-              selected: {_selectedType},
-              onSelectionChanged: _isSubmitting
-                  ? null
-                  : (selection) {
-                      if (selection.isNotEmpty) {
-                        setState(() {
-                          _selectedType = selection.first;
-                          _errorMessage = null;
-                        });
-                      }
-                    },
+            SizedBox(
+              width: double.infinity,
+              child: AppSegmentedToggle<String>(
+                options: const [
+                  AppSegmentedOption(
+                    value: expenseCategoryType,
+                    label: 'Pengeluaran',
+                  ),
+                  AppSegmentedOption(
+                    value: incomeCategoryType,
+                    label: 'Pemasukan',
+                  ),
+                ],
+                selected: _selectedType,
+                enabled: !_isSubmitting,
+                minimumHeight: AppSpacing.inputHeight,
+                onSelectionChanged: (type) {
+                  setState(() {
+                    _selectedType = type;
+                    _errorMessage = null;
+                  });
+                },
+              ),
             ),
             if (_errorMessage case final error?) ...[
               const SizedBox(height: AppSpacing.md),
@@ -241,18 +264,12 @@ class _AddCategoryDialogState extends State<_AddCategoryDialog> {
         ),
       ),
       actions: [
-        TextButton(
-          onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(),
-          child: const Text('Batal'),
-        ),
-        FilledButton(
-          onPressed: _isSubmitting ? null : _addCategory,
-          child: _isSubmitting
-              ? const SizedBox.square(
-                  dimension: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Text('Simpan'),
+        DialogActions(
+          confirmLabel: 'Simpan',
+          onCancel: _isSubmitting ? null : () => Navigator.of(context).pop(),
+          onConfirm: _addCategory,
+          isConfirmLoading: _isSubmitting,
+          confirmLabelBold: true,
         ),
       ],
     );

@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/constants/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/app_segmented_toggle.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/rupiah_input_formatter.dart';
+import '../../../core/widgets/app_svg_icon.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../categories/data/category_model.dart';
 import '../../categories/data/category_utils.dart';
@@ -105,21 +108,22 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                 label: Text(formatDateWithWeekdayIndonesian(_selectedDate)),
               ),
               const SizedBox(height: AppSpacing.lg),
-              SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment<String>(
+              AppSegmentedToggle<String>(
+                options: const [
+                  AppSegmentedOption(
                     value: expenseCategoryType,
-                    label: Text('Pengeluaran'),
-                    icon: Icon(Icons.arrow_upward),
+                    label: 'Pengeluaran',
+                    icon: AppSvgIcon(asset: AppIcons.expense, size: 20),
                   ),
-                  ButtonSegment<String>(
+                  AppSegmentedOption(
                     value: incomeCategoryType,
-                    label: Text('Pemasukan'),
-                    icon: Icon(Icons.arrow_downward),
+                    label: 'Pemasukan',
+                    icon: AppSvgIcon(asset: AppIcons.income, size: 20),
                   ),
                 ],
-                selected: {_selectedType},
-                onSelectionChanged: _isSubmitting ? null : _changeType,
+                selected: _selectedType,
+                enabled: !_isSubmitting,
+                onSelectionChanged: (type) => _changeType({type}),
               ),
               const SizedBox(height: AppSpacing.lg),
               DropdownButtonFormField<String>(
@@ -185,24 +189,58 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                 children: [
                   if (_isEditing) ...[
                     Expanded(
-                      child: OutlinedButton.icon(
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Theme.of(context).colorScheme.error,
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
                         onPressed: _isSubmitting ? null : _deleteTransaction,
-                        icon: const Icon(Icons.delete_outline),
-                        label: const Text('Hapus'),
+                        child: const Text('Hapus'),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.md),
                   ],
                   Expanded(
-                    child: FilledButton.icon(
+                    child: FilledButton(
                       onPressed: _isSubmitting ? null : _saveTransaction,
-                      icon: _isSubmitting
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                      child: _isSubmitting
+                          ? Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox.square(
+                                  dimension: 18,
+                                  child: CircularProgressIndicator(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary,
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                Text(
+                                  'Menyimpan...',
+                                  style: Theme.of(context).textTheme.labelLarge
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                ),
+                              ],
                             )
-                          : const Icon(Icons.save_outlined),
-                      label: Text(_isSubmitting ? 'Menyimpan...' : 'Simpan'),
+                          : Text(
+                              'Simpan',
+                              style: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
                     ),
                   ),
                 ],

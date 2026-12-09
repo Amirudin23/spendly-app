@@ -103,15 +103,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ],
                   const SizedBox(height: AppSpacing.xl),
-                  FilledButton.icon(
+                  FilledButton(
                     onPressed: provider.isSaving ? null : _saveProfile,
-                    icon: provider.isSaving
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                    child: provider.isSaving
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const SizedBox.square(
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              Text(
+                                'Menyimpan...',
+                                style: Theme.of(context).textTheme.labelLarge
+                                    ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                              ),
+                            ],
                           )
-                        : const Icon(Icons.save_outlined),
-                    label: Text(provider.isSaving ? 'Menyimpan...' : 'Simpan'),
+                        : Text(
+                            'Simpan',
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
                   ),
                 ],
               ),

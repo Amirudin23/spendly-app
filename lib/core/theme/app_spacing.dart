@@ -12,9 +12,10 @@ abstract final class AppSpacing {
   static const cardRadius = 16.0;
   static const buttonRadius = 12.0;
   static const inputRadius = 12.0;
-  static const dialogRadius = 24.0;
+  static const dialogRadius = 16.0;
   static const bottomSheetRadius = 24.0;
   static const buttonHeight = 52.0;
+  static const inputHeight = 56.0;
   static const touchTarget = 48.0;
   static const floatingActionListPadding = 88.0;
   static const summaryIconRadius = 16.0;
