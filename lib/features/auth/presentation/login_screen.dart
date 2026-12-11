@@ -66,16 +66,12 @@ class LoginScreen extends StatelessWidget {
                       ],
                       SizedBox(
                         width: double.infinity,
-                        child: FilledButton.icon(
+                        child: FilledButton(
                           style: FilledButton.styleFrom(
-                            backgroundColor: theme.colorScheme.secondary,
-                            foregroundColor: theme.colorScheme.onSecondary,
+                            backgroundColor: theme.colorScheme.primary,
+                            foregroundColor: theme.colorScheme.onPrimary,
                             minimumSize: const Size.fromHeight(
                               AppSpacing.buttonHeight,
-                            ),
-                            elevation: 2,
-                            shadowColor: theme.colorScheme.secondary.withValues(
-                              alpha: 0.28,
                             ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
@@ -86,19 +82,35 @@ class LoginScreen extends StatelessWidget {
                           onPressed: authProvider.isLoading
                               ? null
                               : () => context.read<AuthProvider>().signIn(),
-                          icon: authProvider.isLoading
-                              ? const SizedBox.square(
-                                  dimension: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
+                          child: authProvider.isLoading
+                              ? Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    SizedBox.square(
+                                      dimension: 18,
+                                      child: CircularProgressIndicator(
+                                        color: theme.colorScheme.onPrimary,
+                                        strokeWidth: 2,
+                                      ),
+                                    ),
+                                    const SizedBox(width: AppSpacing.sm),
+                                    Text(
+                                      'Menghubungkan...',
+                                      style: theme.textTheme.labelLarge
+                                          ?.copyWith(
+                                            color: theme.colorScheme.onPrimary,
+                                            fontWeight: FontWeight.normal,
+                                          ),
+                                    ),
+                                  ],
                                 )
-                              : const Icon(Icons.login_rounded),
-                          label: Text(
-                            authProvider.isLoading
-                                ? 'Menghubungkan...'
-                                : 'Masuk dengan Google',
-                          ),
+                              : Text(
+                                  'Masuk dengan Google',
+                                  style: theme.textTheme.labelLarge?.copyWith(
+                                    color: theme.colorScheme.onPrimary,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
                         ),
                       ),
                     ],

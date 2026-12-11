@@ -39,6 +39,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icons/
+    - assets/icons/category/
     - assets/images/spendly.png
     - assets/images/spendly-icon.png
     - assets/images/spendly_onboarding_transparent.png

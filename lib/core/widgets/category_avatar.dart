@@ -1,41 +1,28 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_theme.dart';
+import '../constants/app_icons.dart';
 
 class CategoryAvatar extends StatelessWidget {
   const CategoryAvatar({
+    required this.categoryId,
     required this.categoryName,
-    required this.isIncome,
     this.radius = 20,
     super.key,
   });
 
+  final String categoryId;
   final String categoryName;
-  final bool isIncome;
   final double radius;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<AppColors>()!;
-    final color = isIncome ? colors.income : colors.expense;
-    final background = isIncome
-        ? colors.incomeContainer
-        : colors.expenseContainer;
-    final firstCharacter = categoryName.trim().isEmpty
-        ? '?'
-        : String.fromCharCode(categoryName.trim().runes.first).toUpperCase();
-
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: background,
-      child: Text(
-        firstCharacter,
-        style: theme.textTheme.titleSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+    return SvgPicture.asset(
+      AppIcons.forCategoryId(categoryId),
+      width: radius * 2,
+      height: radius * 2,
+      fit: BoxFit.contain,
+      semanticsLabel: categoryName,
     );
   }
 }

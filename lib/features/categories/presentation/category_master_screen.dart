@@ -1,3 +1,4 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -140,9 +141,36 @@ class _CategoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDefault = category.isDefault;
     final theme = Theme.of(context);
-    final labelStyle = theme.chipTheme.labelStyle ?? theme.textTheme.labelLarge;
+    final titleStyle = theme.textTheme.titleMedium;
     return ListTile(
-      title: Text(category.name),
+      leading: SvgPicture.asset(
+        category.isDefault
+            ? 'assets/icons/category/${category.id}.svg'
+            : 'assets/icons/category/custom_category.svg',
+        width: 40,
+        height: 40,
+        semanticsLabel: category.name,
+      ),
+      title: Row(
+        children: [
+          Flexible(
+            child: Text(
+              category.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: titleStyle,
+            ),
+          ),
+          if (isDefault) ...[
+            const SizedBox(width: AppSpacing.xs),
+            Icon(
+              Icons.lock_outline_rounded,
+              size: titleStyle?.fontSize,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ],
+        ],
+      ),
       subtitle: Text.rich(
         TextSpan(
           text: category.id,
@@ -153,16 +181,7 @@ class _CategoryTile extends StatelessWidget {
         ),
       ),
       trailing: isDefault
-          ? Chip(
-              label: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.lock_outline, size: labelStyle?.fontSize),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text('Default', style: labelStyle),
-                ],
-              ),
-            )
+          ? null
           : IconButton(
               tooltip: 'Hapus kategori ${category.name}',
               onPressed: onDelete,

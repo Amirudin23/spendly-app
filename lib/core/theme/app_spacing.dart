@@ -19,6 +19,17 @@ abstract final class AppSpacing {
   static const touchTarget = 48.0;
   static const floatingActionListPadding = 88.0;
   static const summaryIconRadius = 16.0;
+  static const categoryDetailsIndent = 52.0;
+  static const progressBarRadius = 4.0;
+  static const dashboardChartSize = 148.0;
+  static const dashboardChartCapRadius = 4.0;
+  static const emptyStateIconSize = 72.0;
+  static const emptyStateCompactIconSize = 56.0;
+  static const emptyStateCompactBreakpoint = 400.0;
+  static const emptyStateNarrowHeight = 200.0;
+  static const emptyStateCompactHeight = 240.0;
+  static const emptyStateWideHeight = 360.0;
+  static const emptyStateMaxWidth = 960.0;
 
   static const cardShape = RoundedRectangleBorder(
     borderRadius: BorderRadius.all(Radius.circular(cardRadius)),

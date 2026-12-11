@@ -19,8 +19,8 @@ class TransactionTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       leading: CategoryAvatar(
+        categoryId: transaction.categoryId,
         categoryName: transaction.categoryName,
-        isIncome: isIncome,
       ),
       title: Text(transaction.categoryName),
       subtitle: description.isEmpty ? null : Text(description),

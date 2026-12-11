@@ -21,6 +21,17 @@ service cloud.firestore {
           && request.resource.data.amount is int
           && request.resource.data.amount > 0;
       }
+
+      match /categories/{categoryId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.id == categoryId
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 30
+          && request.resource.data.type in ['income', 'expense']
+          && request.resource.data.isDefault == false;
+      }
     }
   }
 }

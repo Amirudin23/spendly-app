@@ -1,3 +1,5 @@
+import '../../../core/constants/firestore_paths.dart';
+
 class Category {
   const Category({
     required this.id,
@@ -13,17 +15,17 @@ class Category {
 
   factory Category.fromMap(Map<dynamic, dynamic> map) {
     return Category(
-      id: map['id'] as String,
-      name: map['name'] as String,
-      type: map['type'] as String,
-      isDefault: map['isDefault'] as bool,
+      id: map[FirestoreFields.categoryDocumentId] as String,
+      name: map[FirestoreFields.name] as String,
+      type: map[FirestoreFields.type] as String,
+      isDefault: map[FirestoreFields.isDefault] as bool,
     );
   }
 
   Map<String, dynamic> toMap() => {
-    'id': id,
-    'name': name,
-    'type': type,
-    'isDefault': isDefault,
+    FirestoreFields.categoryDocumentId: id,
+    FirestoreFields.name: name,
+    FirestoreFields.type: type,
+    FirestoreFields.isDefault: isDefault,
   };
 }

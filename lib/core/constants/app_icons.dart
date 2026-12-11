@@ -10,7 +10,17 @@ class AppIcons {
   static const income = 'assets/icons/ic_income.svg';
   static const expense = 'assets/icons/ic_expense.svg';
   static const category = 'assets/icons/ic_category.svg';
+  static const categoryIcons = 'assets/icons/category/';
+  static const customCategory = '${categoryIcons}custom_category.svg';
   static const import = 'assets/icons/ic_import.svg';
   static const logout = 'assets/icons/ic_logout.svg';
   static const profile = 'assets/icons/ic_profile.svg';
+  static const emptyTransaction = 'assets/icons/ic_empty_transaction.svg';
+
+  static String forCategoryId(String categoryId) {
+    const defaultPrefix = 'default_';
+    if (!categoryId.startsWith(defaultPrefix)) return customCategory;
+
+    return '$categoryIcons$categoryId.svg';
+  }
 }

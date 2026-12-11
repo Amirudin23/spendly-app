@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/constants/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../core/widgets/amount_text.dart';
@@ -32,7 +33,10 @@ class TransactionListScreen extends StatelessWidget {
       );
     } else if (provider.dailyGroups.isEmpty) {
       content = const EmptyState(
-        message: 'Belum ada transaksi pada bulan ini.',
+        message: 'Belum ada transaksi bulan ini',
+        description: 'Mulai catat pemasukan dan pengeluaranmu.',
+        iconAsset: AppIcons.emptyTransaction,
+        showPanel: true,
       );
     } else {
       final groups = provider.dailyGroups;
