@@ -6,6 +6,9 @@ import '../../../core/utils/date_utils.dart';
 import '../data/daily_transaction_group.dart';
 import '../data/transaction_model.dart';
 import '../data/transaction_grouping.dart';
+import '../data/transaction_filter.dart';
+import '../data/transaction_filter_summary.dart';
+import '../data/transaction_filter_utils.dart';
 import '../data/transaction_repository.dart';
 
 class TransactionProvider extends ChangeNotifier {
@@ -26,15 +29,39 @@ class TransactionProvider extends ChangeNotifier {
   int _subscriptionVersion = 0;
   int _partialImportCount = 0;
   String? _errorMessage;
+  TransactionFilter _filter = TransactionFilter.none;
 
   List<Transaction> get transactions => List.unmodifiable(_transactions);
+  List<Transaction> get filteredTransactions =>
+      filterTransactions(_transactions, _filter);
+  List<DailyTransactionGroup> get filteredDailyGroups =>
+      groupTransactionsByDay(filteredTransactions);
+  TransactionFilterSummary get filteredSummary =>
+      summarizeFilteredTransactions(filteredTransactions);
   List<DailyTransactionGroup> get dailyGroups =>
       List.unmodifiable(_dailyGroups);
+  TransactionFilter get filter => _filter;
   DateTime get selectedMonth => _selectedMonth;
   bool get isLoading => _isLoading;
   bool get isMutating => _isMutating;
   int get partialImportCount => _partialImportCount;
   String? get errorMessage => _errorMessage;
+
+  void applyCategories(Set<String> categoryIds) {
+    _filter = _filter.copyWith(categoryIds: Set.unmodifiable(categoryIds));
+    _notifyListeners();
+  }
+
+  void setKeyword(String keyword) {
+    _filter = _filter.copyWith(keyword: keyword);
+    _notifyListeners();
+  }
+
+  void clearAll() {
+    if (!_filter.isActive) return;
+    _filter = TransactionFilter.none;
+    _notifyListeners();
+  }
 
   void changeMonth(DateTime month) {
     final normalizedMonth = startOfMonth(month);

@@ -17,6 +17,7 @@ abstract final class AppSpacing {
   static const buttonHeight = 52.0;
   static const inputHeight = 56.0;
   static const touchTarget = 48.0;
+  static const filterBadgeSize = 8.0;
   static const floatingActionListPadding = 88.0;
   static const summaryIconRadius = 16.0;
   static const categoryDetailsIndent = 52.0;
