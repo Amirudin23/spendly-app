@@ -49,49 +49,65 @@ class EmptyState extends StatelessWidget {
             ? AppSpacing.emptyStateNarrowHeight
             : AppSpacing.emptyStateCompactHeight;
         final textScale = MediaQuery.textScalerOf(context).scale(1);
-        final scaledHeight = baseHeight * textScale;
+        final actionSpace = action == null
+            ? 0.0
+            : AppSpacing.buttonHeight +
+                  (compact ? AppSpacing.md : AppSpacing.lg);
+        final scaledHeight = baseHeight * textScale + actionSpace;
         final outerPadding = compact ? AppSpacing.md : AppSpacing.lg;
         final maxPanelHeight = constraints.maxHeight - (outerPadding * 2);
         final panelHeight =
-            constraints.maxHeight.isFinite && maxPanelHeight < scaledHeight
+            action == null &&
+                constraints.maxHeight.isFinite &&
+                maxPanelHeight < scaledHeight
             ? maxPanelHeight.clamp(0.0, scaledHeight).toDouble()
             : scaledHeight;
-        final panelPadding = compact ? AppSpacing.lg : AppSpacing.xl;
+        final panelPadding = compact || action != null
+            ? AppSpacing.lg
+            : AppSpacing.xl;
         final contentHeight = (panelHeight - (panelPadding * 2) - AppSpacing.sm)
             .clamp(0.0, panelHeight)
             .toDouble();
+        final content = ConstrainedBox(
+          constraints: BoxConstraints(minHeight: contentHeight),
+          child: _EmptyStateContent(
+            message: message,
+            icon: icon,
+            iconAsset: iconAsset,
+            description: description,
+            action: action,
+            compact: compact,
+          ),
+        );
 
-        return Center(
-          child: Padding(
-            padding: EdgeInsets.all(outerPadding),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppSpacing.emptyStateMaxWidth,
-              ),
-              child: SizedBox(
-                width: double.infinity,
-                height: panelHeight,
-                child: Card(
-                  child: Padding(
-                    padding: EdgeInsets.all(panelPadding),
-                    child: SingleChildScrollView(
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: contentHeight),
-                        child: _EmptyStateContent(
-                          message: message,
-                          icon: icon,
-                          iconAsset: iconAsset,
-                          description: description,
-                          action: action,
-                          compact: compact,
-                        ),
-                      ),
-                    ),
-                  ),
+        final panel = Padding(
+          padding: EdgeInsets.all(outerPadding),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: AppSpacing.emptyStateMaxWidth,
+            ),
+            child: SizedBox(
+              width: double.infinity,
+              height: action == null ? panelHeight : null,
+              child: Card(
+                child: Padding(
+                  padding: EdgeInsets.all(panelPadding),
+                  child: action == null
+                      ? SingleChildScrollView(child: content)
+                      : content,
                 ),
               ),
             ),
           ),
+        );
+        return Center(
+          child: action == null
+              ? panel
+              : SingleChildScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: panel,
+                ),
         );
       },
     );

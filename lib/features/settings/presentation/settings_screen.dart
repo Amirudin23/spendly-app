@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_icons.dart';
@@ -22,6 +23,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final version = context.watch<PackageInfo?>()?.version;
     final provider = context.watch<ProfileProvider>();
     final authProvider = context.watch<AuthProvider>();
     final themeProvider = context.watch<ThemeProvider>();
@@ -142,6 +144,18 @@ class SettingsScreen extends StatelessWidget {
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Text(
+              version == null || version.isEmpty
+                  ? 'Spendly'
+                  : 'Spendly $version',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
         ],
       ),
     );

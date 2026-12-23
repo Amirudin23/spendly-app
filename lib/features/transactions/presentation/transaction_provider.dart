@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ChangeNotifier;
+import 'package:material_ui/material_ui.dart' show DateTimeRange;
 
+import '../../../core/utils/date_range_utils.dart';
 import '../../../core/utils/date_utils.dart';
 import '../data/daily_transaction_group.dart';
 import '../data/transaction_model.dart';
@@ -31,9 +33,41 @@ class TransactionProvider extends ChangeNotifier {
   String? _errorMessage;
   TransactionFilter _filter = TransactionFilter.none;
 
-  List<Transaction> get transactions => List.unmodifiable(_transactions);
+  DateTimeRange? _dateRange;
+  StreamSubscription<List<Transaction>>? _rangeSubscription;
+  int _rangeVersion = 0;
+  List<Transaction> _rangeTransactions = const [];
+  bool _isRangeLoading = false;
+  String? _rangeErrorMessage;
+
+  DateTimeRange? get dateRange => _dateRange;
+  List<Transaction> get rangeTransactions => _rangeTransactions;
+  bool get isRangeLoading => _isRangeLoading;
+  String? get rangeErrorMessage => _rangeErrorMessage;
+
+  bool applyDateRange(DateTimeRange range) {
+    if (_isDisposed || validateRange(range).status != RangeStatus.valid) {
+      return false;
+    }
+    final normalized = normalizeRange(range);
+    if (_dateRange == normalized) return true;
+    unawaited(_listenToRange(normalized));
+    return true;
+  }
+
+  void clearDateRange() {
+    if (_dateRange == null) return;
+    unawaited(_listenToRange(null));
+  }
+
+  List<Transaction> get transactions => _transactions;
+  List<Transaction> get activeTransactions =>
+      _dateRange == null ? transactions : rangeTransactions;
+  bool get isActiveLoading => _dateRange == null ? isLoading : isRangeLoading;
+  String? get activeErrorMessage =>
+      _dateRange == null ? errorMessage : rangeErrorMessage;
   List<Transaction> get filteredTransactions =>
-      filterTransactions(_transactions, _filter);
+      filterTransactions(activeTransactions, _filter);
   List<DailyTransactionGroup> get filteredDailyGroups =>
       groupTransactionsByDay(filteredTransactions);
   TransactionFilterSummary get filteredSummary =>
@@ -80,6 +114,14 @@ class TransactionProvider extends ChangeNotifier {
     _transactions = const [];
     _dailyGroups = const [];
     unawaited(_listenToMonth());
+  }
+
+  void reloadActive() {
+    if (_dateRange == null) {
+      reload();
+    } else {
+      unawaited(_listenToRange(_dateRange));
+    }
   }
 
   Future<String?> addTransaction(Transaction transaction) async {
@@ -200,9 +242,50 @@ class TransactionProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> _listenToRange(DateTimeRange? range) async {
+    final version = ++_rangeVersion;
+    final previous = _rangeSubscription;
+    _rangeSubscription = null;
+    _dateRange = range;
+    _rangeTransactions = const [];
+    _isRangeLoading = range != null;
+    _rangeErrorMessage = null;
+    _notifyListeners();
+
+    bool isCurrent() => !_isDisposed && version == _rangeVersion;
+
+    void onError(Object error) {
+      if (!isCurrent() || range == null) return;
+      _isRangeLoading = false;
+      _rangeErrorMessage = 'Transaksi tidak dapat dimuat. Silakan coba lagi.';
+      _notifyListeners();
+    }
+
+    try {
+      await previous?.cancel();
+      if (!isCurrent() || range == null) return;
+      final bounds = rangeQueryBounds(range);
+      _rangeSubscription = _repository
+          .watchTransactionsForRange(
+            start: bounds.start,
+            endExclusive: bounds.endExclusive,
+          )
+          .listen((transactions) {
+            if (!isCurrent()) return;
+            _rangeTransactions = List.unmodifiable(transactions);
+            _isRangeLoading = false;
+            _rangeErrorMessage = null;
+            _notifyListeners();
+          }, onError: onError);
+    } catch (error) {
+      onError(error);
+    }
+  }
+
   @override
   void dispose() {
     _isDisposed = true;
+    clearDateRange();
     final subscription = _subscription;
     if (subscription != null) unawaited(subscription.cancel());
     super.dispose();

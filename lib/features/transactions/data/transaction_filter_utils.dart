@@ -33,7 +33,7 @@ List<Transaction> filterTransactions(
 
 List<Category> buildFilterOptions({
   required Iterable<Category> masterCategories,
-  required Iterable<Transaction> monthTransactions,
+  required Iterable<Transaction> sourceTransactions,
 }) {
   final byId = <String, Category>{};
   final defaultOrder = <String, int>{};
@@ -41,7 +41,7 @@ List<Category> buildFilterOptions({
     if (category.isDefault) defaultOrder[category.id] = defaultOrder.length;
     byId.putIfAbsent(category.id, () => category);
   }
-  for (final transaction in monthTransactions) {
+  for (final transaction in sourceTransactions) {
     byId.putIfAbsent(
       transaction.categoryId,
       () => Category(

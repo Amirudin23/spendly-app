@@ -11,7 +11,7 @@ class TransactionSearchField extends StatefulWidget {
     super.key,
   });
 
-  final DateTime month;
+  final DateTime? month;
   final String keyword;
   final ValueChanged<String> onChanged;
 
@@ -59,7 +59,10 @@ class _TransactionSearchFieldState extends State<TransactionSearchField> {
       },
       onSubmitted: (_) => FocusScope.of(context).unfocus(),
       decoration: InputDecoration(
-        hintText: 'Cari di ${formatMonthYearIndonesian(widget.month)}',
+        hintText: switch (widget.month) {
+          null => 'Cari di rentang tanggal ini',
+          final month => 'Cari di ${formatMonthYearIndonesian(month)}',
+        },
         constraints: const BoxConstraints(minHeight: AppSpacing.touchTarget),
         prefixIcon: const Icon(Icons.search_rounded),
         suffixIcon: _controller.text.isEmpty

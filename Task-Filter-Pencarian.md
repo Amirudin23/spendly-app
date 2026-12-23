@@ -24,7 +24,7 @@ Pengguna bisa menemukan transaksi tertentu di bulan yang sedang dilihat dengan c
 ## 2. Perilaku Fitur
 
 ### 2.1 Aturan umum
-- **Cakupan: bulan yang sedang dipilih** di halaman Transaksi. Pencarian dan filter **tidak** mencari lintas bulan (itu butuh membaca banyak dokumen Firestore, lihat bagian 7).
+- **Cakupan:** bulan yang dipilih di halaman Transaksi atau rentang tanggal aktif. Pencarian dan filter lintas bulan tersedia melalui rentang tanggal hingga 4 bulan (lihat `Task-Filter-Tanggal.md`).
 - **Tidak ada filter dan tidak ada kata kunci = semua transaksi tampil.**
 - Filter kategori dan pencarian digabung dengan **AND**: transaksi harus memenuhi filter kategori **dan** cocok dengan kata kunci.
 - Kondisi filter dan pencarian **bertahan saat pengguna berpindah bulan** (selama aplikasi terbuka), tetapi **tidak disimpan permanen**. Di-reset saat logout atau ganti akun.
@@ -179,8 +179,8 @@ Khusus task ini, agent **diizinkan** mengubah `Spec.md`, `Design.md`, dan `Task.
 
 ## 7. Di Luar Scope
 
-- Pencarian atau filter **lintas bulan** atau seluruh riwayat (butuh membaca banyak dokumen Firestore dan perlu desain tersendiri).
-- Filter berdasarkan tipe saja, rentang tanggal, atau rentang nominal.
+- Pencarian atau filter seluruh riwayat tanpa batas atau untuk rentang lebih dari 4 bulan. Pencarian dan filter lintas bulan hingga 4 bulan tersedia melalui filter rentang tanggal (lihat `Task-Filter-Tanggal.md`).
+- Filter berdasarkan tipe saja atau rentang nominal.
 - Penyorotan (highlight) kata kunci di hasil.
 - Riwayat pencarian, saran otomatis, atau penyimpanan filter permanen.
 - Mengubah query Firestore atau menambah index.

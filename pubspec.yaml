@@ -2,7 +2,7 @@ name: finance_app
 description: "Spendly Pencatat Keuangan (Eksperimental)."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.0+1
+version: 1.2.2+2
 
 environment:
   sdk: ^3.14.0
@@ -21,6 +21,9 @@ dependencies:
   material_ui: ^1.12.0
   file_picker: ^13.5.0
   flutter_svg: ^2.5.1
+  package_info_plus: ^10.2.2
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:

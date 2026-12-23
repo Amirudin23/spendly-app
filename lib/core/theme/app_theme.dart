@@ -156,6 +156,21 @@ class AppTheme {
         ),
       ),
       datePickerTheme: DatePickerThemeData(
+        rangePickerBackgroundColor: colorScheme.surface,
+        rangePickerShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.dialogRadius),
+        ),
+        rangePickerHeaderBackgroundColor: colorScheme.primary,
+        rangePickerHeaderForegroundColor: colorScheme.onPrimary,
+        rangePickerHeaderHeadlineStyle: textTheme.titleLarge?.copyWith(
+          color: colorScheme.onPrimary,
+        ),
+        rangePickerHeaderHelpStyle: textTheme.labelMedium?.copyWith(
+          color: colorScheme.onPrimary,
+        ),
+        rangeSelectionBackgroundColor: colorScheme.primary.withValues(
+          alpha: isDark ? 0.45 : 0.12,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.dialogRadius),
         ),

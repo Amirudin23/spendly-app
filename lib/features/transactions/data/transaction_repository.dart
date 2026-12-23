@@ -22,12 +22,25 @@ class TransactionRepository {
   final firestore.FirebaseFirestore _firestore;
 
   Stream<List<Transaction>> watchTransactionsForMonth(DateTime month) {
-    final start = firestore.Timestamp.fromDate(startOfMonth(month));
-    final nextMonth = firestore.Timestamp.fromDate(startOfNextMonth(month));
+    return watchTransactionsForRange(
+      start: startOfMonth(month),
+      endExclusive: startOfNextMonth(month),
+    );
+  }
 
+  Stream<List<Transaction>> watchTransactionsForRange({
+    required DateTime start,
+    required DateTime endExclusive,
+  }) {
     return _transactionsCollection()
-        .where(FirestoreFields.date, isGreaterThanOrEqualTo: start)
-        .where(FirestoreFields.date, isLessThan: nextMonth)
+        .where(
+          FirestoreFields.date,
+          isGreaterThanOrEqualTo: firestore.Timestamp.fromDate(start),
+        )
+        .where(
+          FirestoreFields.date,
+          isLessThan: firestore.Timestamp.fromDate(endExclusive),
+        )
         .orderBy(FirestoreFields.date, descending: true)
         .snapshots()
         .map(

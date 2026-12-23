@@ -103,7 +103,7 @@ void main() {
       ];
       final options = buildFilterOptions(
         masterCategories: master,
-        monthTransactions: [
+        sourceTransactions: [
           _transaction(categoryId: 'orphan_b', categoryName: 'Beta'),
           _transaction(categoryId: 'custom_z', categoryName: 'Nama lama'),
           incomeOther,

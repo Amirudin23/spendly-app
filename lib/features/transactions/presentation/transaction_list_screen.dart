@@ -17,6 +17,8 @@ import '../data/transaction_filter_summary.dart';
 import '../data/transaction_model.dart';
 import '../data/transaction_filter_utils.dart';
 import 'category_filter_sheet.dart';
+import 'date_range_bar.dart';
+import 'transaction_date_range_picker.dart';
 import 'transaction_form_screen.dart';
 import 'transaction_provider.dart';
 import 'transaction_search_field.dart';
@@ -42,25 +44,42 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<TransactionProvider>();
     final categoryProvider = context.watch<CategoryProvider>();
-    final Widget content;
+    final Widget? status;
     final filteredGroups = provider.filteredDailyGroups;
+    final range = provider.dateRange;
+    final showSummary =
+        !provider.isActiveLoading &&
+        provider.activeErrorMessage == null &&
+        (range != null ||
+            (provider.filter.isActive && filteredGroups.isNotEmpty));
 
-    if (provider.isLoading) {
-      content = const LoadingIndicator();
-    } else if (provider.errorMessage case final error?) {
-      content = ErrorState(
+    if (provider.isActiveLoading) {
+      status = const LoadingIndicator();
+    } else if (provider.activeErrorMessage case final error?) {
+      status = ErrorState(
         message: error,
-        onRetry: context.read<TransactionProvider>().reload,
+        onRetry: context.read<TransactionProvider>().reloadActive,
       );
-    } else if (provider.transactions.isEmpty) {
-      content = const EmptyState(
+    } else if (range != null && provider.activeTransactions.isEmpty) {
+      status = EmptyState(
+        message: 'Belum ada transaksi pada rentang ini',
+        description: 'Coba pilih tanggal lain.',
+        iconAsset: AppIcons.emptyTransaction,
+        showPanel: true,
+        action: FilledButton(
+          onPressed: _openDateRange,
+          child: const Text('Ubah tanggal'),
+        ),
+      );
+    } else if (provider.activeTransactions.isEmpty) {
+      status = const EmptyState(
         message: 'Belum ada transaksi bulan ini',
         description: 'Mulai catat pemasukan dan pengeluaranmu.',
         iconAsset: AppIcons.emptyTransaction,
         showPanel: true,
       );
     } else if (filteredGroups.isEmpty) {
-      content = EmptyState(
+      status = EmptyState(
         message: 'Tidak ada transaksi yang cocok',
         description: 'Coba ubah kata kunci atau filter kategorimu.',
         iconAsset: AppIcons.emptyTransaction,
@@ -71,42 +90,34 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
         ),
       );
     } else {
-      content = ListView.builder(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: const EdgeInsets.only(
-          bottom: AppSpacing.floatingActionListPadding,
-        ),
-        itemCount: filteredGroups.length,
-        itemBuilder: (context, index) {
-          final group = filteredGroups[index];
-          return Card(
-            margin: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.xs,
-            ),
-            child: Column(
-              children: [
-                _DailyTransactionHeader(group: group),
-                for (var index = 0; index < group.transactions.length; index++)
-                  Column(
-                    children: [
-                      if (index > 0)
-                        const Divider(height: 1, indent: 72, endIndent: 16),
-                      TransactionTile(
-                        transaction: group.transactions[index],
-                        onTap: () => _openTransactionForm(
-                          context,
-                          transaction: group.transactions[index],
-                        ),
-                      ),
-                    ],
-                  ),
-              ],
-            ),
-          );
-        },
-      );
+      status = null;
     }
+
+    final summary = showSummary
+        ? _FilteredTransactionSummaryCard(summary: provider.filteredSummary)
+        : null;
+    final content = status != null && summary == null
+        ? status
+        : CustomScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            slivers: [
+              if (summary != null) SliverToBoxAdapter(child: summary),
+              if (status != null)
+                SliverToBoxAdapter(child: status)
+              else
+                SliverList.builder(
+                  itemCount: filteredGroups.length,
+                  itemBuilder: (context, index) => _DailyTransactionCard(
+                    group: filteredGroups[index],
+                    onEdit: (transaction) =>
+                        _openTransactionForm(context, transaction: transaction),
+                  ),
+                ),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppSpacing.floatingActionListPadding),
+              ),
+            ],
+          );
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
@@ -129,6 +140,14 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
                       'Transaksi',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
+                  ),
+                  IconButton(
+                    tooltip: 'Pilih rentang tanggal',
+                    color: range == null
+                        ? null
+                        : Theme.of(context).colorScheme.primary,
+                    onPressed: _openDateRange,
+                    icon: const Icon(Icons.calendar_month_rounded),
                   ),
                   IconButton(
                     tooltip: 'Cari transaksi',
@@ -176,10 +195,16 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-              child: MonthSelector(
-                month: provider.selectedMonth,
-                onMonthChanged: provider.changeMonth,
-              ),
+              child: range == null
+                  ? MonthSelector(
+                      month: provider.selectedMonth,
+                      onMonthChanged: provider.changeMonth,
+                    )
+                  : DateRangeBar(
+                      range: range,
+                      onEdit: _openDateRange,
+                      onClear: provider.clearDateRange,
+                    ),
             ),
             AnimatedSize(
               duration: const Duration(milliseconds: 160),
@@ -193,7 +218,7 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
                         AppSpacing.md,
                       ),
                       child: TransactionSearchField(
-                        month: provider.selectedMonth,
+                        month: range == null ? provider.selectedMonth : null,
                         keyword: provider.filter.keyword,
                         onChanged: context
                             .read<TransactionProvider>()
@@ -207,16 +232,18 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
                 filter: provider.filter,
                 onReset: _resetFilters,
               ),
-            if (provider.filter.isActive &&
-                provider.filteredTransactions.isNotEmpty)
-              _FilteredTransactionSummaryCard(
-                summary: provider.filteredSummary,
-              ),
             Expanded(child: content),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _openDateRange() async {
+    FocusScope.of(context).unfocus();
+    final selected = await showTransactionDateRangePicker(context);
+    if (!mounted || selected == null) return;
+    context.read<TransactionProvider>().applyDateRange(selected);
   }
 
   void _toggleSearch() {
@@ -241,7 +268,7 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
       masterCategories: mergeDefaultAndCustomCategories(
         categoryProvider.categories.where((category) => !category.isDefault),
       ),
-      monthTransactions: transactionProvider.transactions,
+      sourceTransactions: transactionProvider.activeTransactions,
     );
     final selectedCategoryIds = await showCategoryFilterSheet(
       context: context,
@@ -272,6 +299,40 @@ class _TransactionListScreenState extends State<TransactionListScreen> {
           ],
           child: TransactionFormScreen(transaction: transaction),
         ),
+      ),
+    );
+  }
+}
+
+class _DailyTransactionCard extends StatelessWidget {
+  const _DailyTransactionCard({required this.group, required this.onEdit});
+
+  final DailyTransactionGroup group;
+  final ValueChanged<Transaction> onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.xs,
+      ),
+      child: Column(
+        children: [
+          _DailyTransactionHeader(group: group),
+          for (final (index, transaction) in group.transactions.indexed) ...[
+            if (index > 0)
+              const Divider(
+                height: 1,
+                indent: AppSpacing.transactionDividerIndent,
+                endIndent: AppSpacing.lg,
+              ),
+            TransactionTile(
+              transaction: transaction,
+              onTap: () => onEdit(transaction),
+            ),
+          ],
+        ],
       ),
     );
   }

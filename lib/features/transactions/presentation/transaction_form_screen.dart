@@ -322,7 +322,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
     setState(() => _isSubmitting = false);
     if (!saved) return;
 
-    provider.changeMonth(transaction.date);
+    if (provider.dateRange == null) provider.changeMonth(transaction.date);
     Navigator.of(context).pop();
   }
 
